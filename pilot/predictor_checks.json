@@ -1,0 +1,195 @@
+{
+  "date": "2024-04-29",
+  "sentinel": "COPERNICUS/S2_SR_HARMONIZED/20240429T054641_20240429T055337_T42RYU",
+  "source_projections": {
+    "B11": {
+      "type": "Projection",
+      "crs": "EPSG:32642",
+      "transform": [
+        20,
+        0,
+        699960,
+        0,
+        -20,
+        3400020
+      ]
+    },
+    "B2": {
+      "type": "Projection",
+      "crs": "EPSG:32642",
+      "transform": [
+        10,
+        0,
+        699960,
+        0,
+        -10,
+        3400020
+      ]
+    },
+    "B3": {
+      "type": "Projection",
+      "crs": "EPSG:32642",
+      "transform": [
+        10,
+        0,
+        699960,
+        0,
+        -10,
+        3400020
+      ]
+    },
+    "B4": {
+      "type": "Projection",
+      "crs": "EPSG:32642",
+      "transform": [
+        10,
+        0,
+        699960,
+        0,
+        -10,
+        3400020
+      ]
+    },
+    "B8": {
+      "type": "Projection",
+      "crs": "EPSG:32642",
+      "transform": [
+        10,
+        0,
+        699960,
+        0,
+        -10,
+        3400020
+      ]
+    },
+    "SCL": {
+      "type": "Projection",
+      "crs": "EPSG:32642",
+      "transform": [
+        20,
+        0,
+        699960,
+        0,
+        -20,
+        3400020
+      ]
+    }
+  },
+  "band_order": [
+    "red",
+    "nir",
+    "swir1",
+    "NDVI",
+    "NDBI",
+    "MNDWI",
+    "BSI"
+  ],
+  "native_overlap_check": {
+    "row_90m": 283,
+    "column_90m": 279,
+    "bands": {
+      "B2": {
+        "source_pixels": 100,
+        "native_overlap_mean": 0.08196809162269474,
+        "earth_engine_mean": 0.0819680908203125,
+        "absolute_difference": 8.023822301028716e-10
+      },
+      "B3": {
+        "source_pixels": 100,
+        "native_overlap_mean": 0.12498075904190357,
+        "earth_engine_mean": 0.12498076171875,
+        "absolute_difference": 2.6768464250759294e-09
+      },
+      "B4": {
+        "source_pixels": 100,
+        "native_overlap_mean": 0.1582545770657417,
+        "earth_engine_mean": 0.15825457763671877,
+        "absolute_difference": 5.709770711792572e-10
+      },
+      "B8": {
+        "source_pixels": 100,
+        "native_overlap_mean": 0.29152228465856,
+        "earth_engine_mean": 0.2915222900390625,
+        "absolute_difference": 5.3805024879949315e-09
+      },
+      "B11": {
+        "source_pixels": 25,
+        "native_overlap_mean": 0.2810770987129774,
+        "earth_engine_mean": 0.281077099609375,
+        "absolute_difference": 8.96397567284879e-10
+      }
+    }
+  },
+  "90m": {
+    "thermal_cells": 223432,
+    "all_predictors": 222545,
+    "min_max": {
+      "red": [
+        0.04951807556152344,
+        0.464389453125
+      ],
+      "nir": [
+        0.09334701538085938,
+        0.5151067871093751
+      ],
+      "swir1": [
+        0.08165690307617188,
+        0.512575048828125
+      ],
+      "NDVI": [
+        -0.1269785121031438,
+        0.7871590800812945
+      ],
+      "NDBI": [
+        -0.38999965216473437,
+        0.2529819154177878
+      ],
+      "MNDWI": [
+        -0.5506790066533287,
+        0.3122114389379271
+      ],
+      "BSI": [
+        -0.30318015091564043,
+        0.2500322301891073
+      ]
+    }
+  },
+  "270m": {
+    "thermal_cells": 23917,
+    "all_predictors": 23885,
+    "min_max": {
+      "red": [
+        0.05651955973307291,
+        0.35156904296875
+      ],
+      "nir": [
+        0.13439888237847222,
+        0.4361872775607639
+      ],
+      "swir1": [
+        0.08661342230902777,
+        0.43729840494791666
+      ],
+      "NDVI": [
+        -0.09565393089104579,
+        0.7594661945896346
+      ],
+      "NDBI": [
+        -0.37020242441810475,
+        0.17521629746255116
+      ],
+      "MNDWI": [
+        -0.5186698853711871,
+        0.2850974091514618
+      ],
+      "BSI": [
+        -0.29215332211429523,
+        0.20968687892308913
+      ]
+    }
+  },
+  "lost_90m_to_optical_mask": 887,
+  "lost_90m_to_undefined_indices": 0,
+  "paired_90m_cells": 214965,
+  "thermal_only_paired_90m_cells": 215253
+}

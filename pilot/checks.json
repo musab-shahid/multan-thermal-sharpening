@@ -1,0 +1,25 @@
+{
+  "date": "2024-04-29",
+  "landsat": "LANDSAT/LC09/C02/T1_L2/LC09_150039_20240429",
+  "sentinel": "COPERNICUS/S2_SR_HARMONIZED/20240429T054641_20240429T055337_T42RYU",
+  "grid_30m_aoi_cells": 2189053,
+  "landsat_valid_in_aoi": 2128348,
+  "sentinel_valid_in_aoi": 2111378,
+  "joint_valid_30m": 2051245,
+  "positive_dn_below_293_in_aoi": 0,
+  "90m": {
+    "rows": 567,
+    "columns": 558,
+    "full_cells": 223432,
+    "max_abs_difference_from_direct_30m_mean_K": 1.5258671851370309e-05
+  },
+  "270m": {
+    "rows": 189,
+    "columns": 186,
+    "full_cells": 23917,
+    "max_abs_difference_from_direct_30m_mean_K": 1.5258246548910392e-05
+  },
+  "paired_90m_cells": 215253,
+  "valid_90m_without_complete_parent": 8179,
+  "paired_fraction_of_aoi_30m_cells": 0.8849840547487886
+}

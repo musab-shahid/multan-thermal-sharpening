@@ -1,0 +1,17 @@
+# Spatial validation decisions
+
+## Cohort and pilot
+
+Recorded on 25 November 2026, before fitting the first pilot residual variogram. The 29 April 2024 Landsat–Sentinel-2 pair is reserved for design and excluded from every confirmatory comparison. The reviewed 23 May 2024 Landsat / 24 May Sentinel-2 pair takes its place in spring 2024. The other 31 original primary pairs keep their roles. The analysis manifest lists all 32 intended evaluation dates and the separate design date. Scene identities and original screening decisions come from the historical review log. [Analysis manifest](analysis_dates.csv) · [Scene review](../review/scene_review.csv)
+
+## Geometry selection rule
+
+Fit the single-date TsHARP regression to the eligible 270 m pilot parents. Compute observed temperature minus the uncorrected coarse fitted value. Parent correction would remove the residual of interest. The geometry calculation uses only the 270 m inputs.
+
+Use all unordered pairs of eligible parent centres out to 24.84 km (46 bins of 540 m, approximately half the study diameter). Each bin includes its upper edge. Estimate semivariance as half the mean squared residual difference. Use the sample variance of eligible residuals as the reference sill. For this design, take the upper edge of the first of three consecutive populated bins at or above 95% of that variance as an operational range. Report the raw curve and pair counts. This crossing is a design heuristic whose interpretation depends on the variogram shape.
+
+The primary candidate uses the omnidirectional range, rounded up to whole 270 m parents, for both square block width and edge-to-edge buffer. Also count training and test support with twice the block width and the same buffer. Examine four 45-degree directional sectors centred on the east–west, northeast–southwest, north–south and northwest–southeast axes to disclose directional sensitivity. When a directional crossing is longer, check the primary block width with that longer buffer too. If the omnidirectional range is unresolved, report that outcome and check feasibility at the maximum examined lag without declaring a measured range. If some directions are unresolved, flag the limitation. Report empty training folds and the distribution of fold sizes, including small boundary blocks. Use the pilot's common grid origin for all dates. These checks concern spatial support. They do not estimate prediction accuracy or establish independence on other dates.
+
+## Confirmatory comparisons
+
+M1 versus bicubic is primary. M1 versus TsHARP is secondary. Within each held-out date and geographic block, subtract M1 RMSE from the comparator RMSE on identical 90 m children. Average the paired differences across eligible blocks within each date and give each date equal weight. Bootstrap whole dates and recurring geographic block IDs separately with replacement, keeping the observed intersections and method pairs together. A 95% percentile interval wholly above zero favours M1 and an interval wholly below zero favours the comparator. Otherwise the comparison is unresolved as to its sign. The project uses ±0.1 K as its practical margin because a change of less than one tenth of a kelvin in average block RMSE would not justify preferring a more complex method for this application. An interval contained inside that band rules out gains as large as the margin in either direction. Report the interval and outcome either way.

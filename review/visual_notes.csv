@@ -1,0 +1,41 @@
+landsat_date,visual_decision,visual_note
+2022-02-03,pass,The city and cropped fields have clear boundaries in both views. The river has a similar outline on both dates.
+2022-02-19,pass,Fields and river channels agree across the two sensors. A narrow part of the river corridor is masked.
+2022-03-15,pass,The field pattern and channel positions agree. Sentinel-2 has a few isolated gaps.
+2022-05-10,pass,Both images show pale dry surfaces. The city and agricultural margins remain distinguishable across the circle.
+2022-06-03,pass,River channels and the city edge agree across the two dates. Joint coverage is nearly continuous.
+2022-06-11,pass,The Landsat view is softer. The river and bordering fields remain visible with no broad change across the two-day gap.
+2022-09-07,pass,The two same-day views show consistent channels and fields. The main small exclusions follow the river.
+2022-10-17,pass,City and agricultural patterns agree. A narrow strip around the river is unavailable.
+2023-01-13,pass,A dark streak near the southern edge affects a limited area. The central city and fields remain clear.
+2023-02-06,pass,The main coverage loss follows the western river corridor. The city and most fields are usable.
+2023-03-26,pass,Both views show distinct fields and city boundaries. A few river pixels are masked.
+2023-05-05,pass,Cloud and shadows affect the south. The overpasses were 4 min 5 s apart. Both Earth Engine views show the city and most fields clearly outside the masked area. Retain with the daily rain flag.
+2023-06-14,pass,The dry fields are pale but the river and city are well defined in both images. The mask has few gaps.
+2023-06-22,pass,Both sensors resolve the same fields and channels. Sentinel-2 has higher contrast. No broad wetting change is apparent over the two-day gap.
+2023-08-01,exclude,Scattered Sentinel-2 cumulus and shadows obscure the central and eastern study area.
+2023-08-17,hold,A broad low-contrast veil covers the city and fields in Landsat. Sentinel-2 is much clearer the next day. Haze is suspected and its cause is unconfirmed.
+2023-09-02,pass,Landsat is softer but the city edge and channels agree. The main exclusions follow the river.
+2023-10-12,pass,The city and surrounding fields are well defined. Small mask gaps follow the western channel margins.
+2024-02-09,pass,The river and vegetation contrast clearly with the city in both images. There are few coverage gaps.
+2024-04-29,pass,The initial public browse raised a haze question. In the matched Earth Engine views the same-day river and field boundaries remain distinct across the unmasked area. The largest losses are on the western rim.
+2024-05-15,pass,Field edges and channels match well. There are only scattered gaps along the western river corridor.
+2024-05-23,pass,Both sensors show similar crop patterns and dry urban surfaces. The small coverage losses follow the river corridor.
+2024-06-24,pass,The vegetated river corridor and urban boundary agree across dates. Small river-side gaps leave the central area accessible.
+2024-07-02,pass,The city and northwestern fields agree between dates. Sentinel-2 masks a patch at the southern rim.
+2024-07-10,exclude,A diagonal band of broken cloud and shadow in Sentinel-2 fragments coverage across the urban core.
+2024-08-19,exclude,Cloud bands cross the city and affect both observations. Little common coverage remains across the central area.
+2024-09-20,pass,City and field patterns agree on consecutive days. The main gaps follow the western floodplain.
+2024-10-06,pass,The urban centre is clear in both views. A connected area of missing Landsat coverage follows the western river corridor.
+2024-12-25,pass,The city boundary and winter fields show consistent contrast. Small local Landsat gaps occur along the southern rim.
+2025-01-10,pass,Mask losses concentrate in the northwest with smaller streaks near the southeast edge. The urban core and most fields remain visible.
+2025-02-03,pass,Urban boundaries and green field patterns agree. Common coverage extends across almost the entire circle.
+2025-04-16,pass,Crop and urban boundaries align in the same-day views. False colour resolves the river and the dry field mosaic across the circle.
+2025-04-24,pass,Pale fields and the city have similar boundaries. A few exclusions follow the river corridor.
+2025-05-26,hold,Both scenes have subdued contrast and a diffuse veil is most apparent in the Landsat view. The available browse data leave atmospheric contamination uncertain.
+2025-06-03,hold,The Landsat scene has widespread low contrast and fine field structure is hard to distinguish across the city fringe. Sentinel-2 is clearer.
+2025-06-19,pass,The two acquisitions agree on channels and fields. There are only isolated mask gaps.
+2025-07-13,pass,Scattered cumulus affects several patches toward the northwest and southwest. Much of the urban core and fields on both sides of the river remain clear.
+2025-08-06,pass,Localized Landsat clouds affect the southeast and western corridor. The central city and surrounding field pattern agree across dates.
+2025-09-23,pass,Both images show a wide water and wet-floodplain footprint west of the city. Preserve the observed water extent when interpreting later class-specific results.
+2025-10-01,pass,The main western river channels agree in the same-day views. The city and agricultural fringe retain good coverage.

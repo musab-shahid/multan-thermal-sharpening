@@ -1,0 +1,92 @@
+# Thermal sharpening of Landsat surface temperature in Multan
+
+The experiment will evaluate sharpening from 270 m to a 90 m grid against Landsat surface temperature aggregated near its native thermal resolution. The eventual 10 m map will be a model estimate. Its agreement with the observed temperature can be checked after aggregation to the observation grid.
+
+## Reviewed scene set
+
+The scene review selected **32 primary Landsat–Sentinel-2 pairs** across 2022–2025, two per year and season. Two further pairs passed as reserves, three were held for uncertain atmospheric quality and three were excluded. The review log records the actual Earth Engine asset IDs, coverage, acquisition gaps, rainfall and reasons for all 40 decisions. Filter `selection` to `primary` for the analysis set. [Review log](review/scene_review.csv) · [Review methods and findings](review/README.md)
+
+## Single-date aggregation pilot
+
+The 29 April 2024 pair has a verified 90 m Landsat reference and 270 m coarse input on the native Landsat grid. Requiring complete groups of nine at each step retained 23,917 coarse cells and 215,253 corresponding reference cells, covering 88.50% of the study polygon on the analysis grid. The pilot includes a map, the exact grid and mask rules, an offline sample and reproduction commands. [Pilot report](pilot/README.md) · [Numerical checks](pilot/checks.json)
+
+The same-date Sentinel-2 reflectances and indices now share these grids. Complete optical coverage gives 23,885 eligible parents and 214,965 paired reference cells for this date. [Predictor definitions and reproduction](pilot/README.md#sentinel-2-predictors-for-29-april) · [Predictor checks](pilot/predictor_checks.json)
+
+## Sharpening baselines
+
+**B0, bicubic interpolation.** The baseline interpolates observed parent temperatures onto a grid with three children per axis using separable Keys cubic convolution (`a = −0.5`). The middle child lies at the parent centre. At the raster boundary, the kernel repeats the outermost sample. For a kernel overlapping a missing temperature, it uses the nearest finite coarse temperature in coarse-grid Euclidean distance as a temporary input. Children of missing or ineligible parents remain masked. This edge policy keeps neighbouring eligible parents in the paired comparison. Bicubic receives no parent-mean correction. [Implementation](multan_thermal/baselines.py)
+
+**B1, TsHARP.** For one date, select valid coarse training parents and fit an intercept and slope by ordinary least squares on `(1 − NDVI)^0.625`. Apply the coefficients to fine NDVI. In each eligible parent, subtract the arithmetic mean of its nine raw child predictions from its observed temperature. Add that offset to every child. The procedure preserves each parent's observed mean and every within-parent temperature difference. When training NDVI is constant, the model uses a zero slope. At least two valid training parents are required. The implementation accepts valid negative NDVI, including over water. Agam et al.'s USDA abstract describes the selection of a fractional-cover transformation. The explicit regressor and implementation of the mean correction were checked in Dominguez et al., section 4.2, equations 2–3. [Agam et al. (2007), USDA record](https://www.ars.usda.gov/research/publications/publication/?seqNo115=202530) · [Dominguez et al., author manuscript, p. 11](https://maeresearch.ucsd.edu/kleissl/pubs/HUTS.pdf#page=11)
+
+Both methods take the observed coarse temperature field and a boolean mask identifying eligible output parents. TsHARP takes a separate training mask when fitting. For the pilot files, parent eligibility comes from the 270 m predictor validity mask and NDVI is band 4 at each scale. Inputs use the same upper-left edge and extent. A missing parent or an incomplete group of fine predictions masks all nine TsHARP children. The fitting and prediction interfaces require no fine temperature observations.
+
+**Synthetic evidence.** On a six-parent raster, an independent arithmetic mean of each corrected group recovered the observed parent temperature within `1e-12 K`. Increasing one held-out parent by 10 K shifted each of its children by 10 K and left every other child and both fitted coefficients unchanged. The bicubic tests check cell centres, an interior temperature gradient, the response to an isolated peak, boundaries and missing values. Run the checks offline from this directory with NumPy, SciPy and pytest. [Synthetic tests](tests/test_baselines.py)
+
+```sh
+python -m pytest -q tests/test_baselines.py
+```
+
+## Buffered spatial validation
+
+The splitter holds out one occupied geographic block per fold. It partitions the full parent grid into squares with a whole number of parents per side, starting at the study window's upper-left edge. A block's ID is its zero-based block row and column. All dates must use the same projected origin, extent, resolution and block width. Pass a full-grid eligibility mask for each date so a cloud gap cannot renumber the remaining blocks. A partial block on the southern or eastern edge keeps its clipped extent. [Splitter](multan_thermal/spatial.py)
+
+The buffer is the shortest Euclidean distance in projected metres between the **edge of a candidate training parent and the edge of the held-out block**. The entire test block counts, including cloudy areas inside it. A positive buffer excludes touching parents, including those touching just a corner. A parent exactly at the requested minimum gap can train. Each fold returns three disjoint boolean masks on the parent grid: training, test and buffer. Each eligible parent appears in the test set once across folds. Every test parent contributes all nine of its 90 m children to the scoring mask.
+
+For example, this synthetic 9 × 9 grid has nine blocks. Its central fold holds out 9 parents (81 children), excludes 16 touching parents and retains 56 training parents. The example dimensions exercise the geometry. Multan's block width and buffer are pending the pilot residual variogram.
+
+```python
+import numpy as np
+from multan_thermal.spatial import iter_block_folds
+
+eligible = np.ones((9, 9), dtype=bool)
+folds = iter_block_folds(eligible, block_parents=3, buffer_m=270)
+centre = next(fold for fold in folds if fold.block_id == (1, 1))
+assert (centre.train.sum(), centre.buffer.sum(), centre.test.sum()) == (56, 16, 9)
+```
+
+For training-only tuning, run the inner splitter on the outer fold's full-sized `train` mask. A fold with test cells and no training cells stays visible for reporting as unsupported. A block with no eligible test cells on that date yields no fold. The tests compare every train/test decision on an irregular synthetic layout to an independent polygon-distance calculation and exercise the fit and prediction masks with TsHARP. [Synthetic geometry and integration tests](tests/test_spatial.py)
+
+## Study area and scene inventory
+
+The study area is a 25 km radius around 71.4753° E, 30.1575° N. This repeats the centre and radius of Musab Shahid’s earlier Multan heat study and includes the city and its agricultural fringe. For this experiment the boundary is fixed in GeoJSON as a WGS84 geodesic polygon with one vertex per degree of azimuth. Its area is approximately 1,963 km². Use this polygon when clipping and reporting coverage. [Study boundary](inventory/study_area.geojson) · [Earlier study](https://github.com/musab-shahid/multan-uhi-analysis)
+
+The 22 November 2026 catalog snapshot yielded **91 unique Landsat dates** with a qualifying Sentinel-2 acquisition in 2022–2025. All selected pairs use WRS-2 path 150, row 039 and Sentinel-2 tile 42RYU. Their published footprints cover the full study polygon to the reported precision. The count uses acquisition metadata. The candidate inventory preserves its original pre-review status. [Candidate pairs](inventory/candidate_pairs.csv)
+
+| Season by Landsat month | 2022 | 2023 | 2024 | 2025 | Total |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| December–February | 7 | 3 | 4 | 5 | 19 |
+| March–May | 5 | 5 | 7 | 7 | 24 |
+| June–August | 3 | 4 | 5 | 5 | 17 |
+| September–November | 8 | 6 | 8 | 9 | 31 |
+| **Total** | **23** | **18** | **24** | **26** | **91** |
+
+The year is the Landsat acquisition calendar year. For example, the 2022 December–February cell combines January, February and December 2022. The four month groups measure seasonal coverage. Local rainfall and irrigation conditions require separate checks. [Counts and absolute pairing gaps by year and season](inventory/season_counts.csv)
+
+## Pair selection
+
+1. Search the Planetary Computer STAC catalog using the boundary’s bounding box, then intersect the actual scene footprints with the polygon. Require both acquisitions to fall from 1 January 2022 through 31 December 2025 inclusive. The raw Sentinel-2 query includes three extra days at either end so the date-window decision remains auditable. [Landsat Collection 2 Level 2](https://planetarycomputer.microsoft.com/dataset/landsat-c2-l2) · [Sentinel-2 Level 2A](https://planetarycomputer.microsoft.com/dataset/sentinel-2-l2a)
+2. Keep Landsat 8/9 Collection 2 Tier 1 scenes marked L2SP and Sentinel-2 Level 2A tiles. Require a reported cloud percentage of 0–20% for each scene or tile. Keep pairs whose footprint intersection covers at least 95% of the study polygon, measured in a local Lambert azimuthal equal-area projection. After screening each footprint and cloud value individually, 106 Landsat scenes and 240 Sentinel-2 items remained available for matching.
+3. Match by UTC acquisition dates within three calendar days in either direction. The manifest also records the signed difference in hours. Of 142 eligible catalog item combinations, retain one per Landsat date. Choose the smallest absolute date gap, then the lower worst cloud percentage, larger common footprint, lower sum of cloud percentages and finally the catalog IDs in lexical order. This gives 25 same-day matches, 30 one day apart, 28 two days apart and 8 three days apart.
+4. Within each calendar year and season, rank candidates for visual review by absolute date gap, worst cloud percentage and Landsat date. The first two in each group give 32 candidates across all 16 groups. Of these, 20 are same-day, nine are one day apart and three are two days apart. If a candidate fails inspection, record the reason and take the next candidate from that group.
+
+## Earth Engine handoff
+
+The manifest records Planetary Computer item IDs and acquisition timestamps. For Earth Engine, use the Landsat platform, date and WRS path/row to identify the L2SP scene. Match Sentinel-2 by acquisition time, platform and MGRS tile in the harmonized collection. The completed review matched the acquisitions to Earth Engine and recorded their exact asset IDs. [Landsat 8](https://developers.google.com/earth-engine/datasets/catalog/LANDSAT_LC08_C02_T1_L2) · [Landsat 9](https://developers.google.com/earth-engine/datasets/catalog/LANDSAT_LC09_C02_T1_L2) · [Harmonized Sentinel-2 SR](https://developers.google.com/earth-engine/datasets/catalog/COPERNICUS_S2_SR_HARMONIZED)
+
+Of the eight selected summer pairs, six fall in June and two in July. The August 6, 2025 Landsat scene passed as a reserve. This is a clear-sky sample with limited coverage of the later monsoon. [Review log](review/scene_review.csv)
+
+## Reproducing the count
+
+From this project directory, run the following command with Python, pyproj and Shapely. The inventory was generated with Python 3.12.8, pyproj 3.7.1 and Shapely 2.1.0.
+
+```sh
+python scripts/scene_inventory.py
+```
+
+The default run uses the saved metadata and rebuilds the boundary and both CSVs offline. The compressed JSON includes catalog IDs, geometries, acquisition properties, original query URLs, pagination counts and the retrieval timestamp. To build a new snapshot from the public catalog, use the command below with curl available. Refreshing replaces the local snapshot and generated files. [Frozen catalog snapshot](inventory/catalog_snapshot.json.gz) · [Inventory script](scripts/scene_inventory.py)
+
+```sh
+python scripts/scene_inventory.py --refresh
+```
+
+AI assistance was used to prepare the study design, write and run the inventory and review scripts, inspect scene previews, document selection decisions, implement the single-date temperature and optical predictor pipelines, and write and test the sharpening baselines and buffered spatial splitter. The saved images, code, tests and notes allow the author to audit this work.

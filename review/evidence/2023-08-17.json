@@ -1,0 +1,24 @@
+{
+  "coverage_fraction": {
+    "joint": 0.9335648615897106,
+    "landsat": 0.9358309277991286,
+    "sentinel": 0.9942279916433857
+  },
+  "landsat_level": "L2SP",
+  "landsat_product_id": "LC09_L2SP_150039_20230817_20230822_02_T1",
+  "rain": [
+    {
+      "aoi_mean_mm": 0,
+      "date": "2023-08-17"
+    },
+    {
+      "aoi_mean_mm": 0,
+      "date": "2023-08-18"
+    }
+  ],
+  "sentinel_product_id": "S2B_MSIL2A_20230818T054639_N0509_R048_T42RYU_20230818T102008",
+  "landsat_date": "2023-08-17",
+  "sentinel_date": "2023-08-18",
+  "landsat_ee_id": "LANDSAT/LC09/C02/T1_L2/LC09_150039_20230817",
+  "sentinel_ee_id": "COPERNICUS/S2_SR_HARMONIZED/20230818T054639_20230818T055321_T42RYU"
+}

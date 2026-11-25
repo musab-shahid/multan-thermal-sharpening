@@ -1,0 +1,41 @@
+{
+  "landsat_product": "LC08_L2SP_150039_20220315_20220322_02_T1",
+  "level": "L2SP",
+  "rain": [
+    {
+      "date": "2022-03-15",
+      "precipitation_count": 75,
+      "precipitation_max": 0,
+      "precipitation_mean": 0
+    },
+    {
+      "date": "2022-03-16",
+      "precipitation_count": 75,
+      "precipitation_max": 0,
+      "precipitation_mean": 0
+    }
+  ],
+  "sentinel_products": [
+    "S2B_MSIL2A_20220316T054639_N0400_R048_T42RYU_20220316T091955"
+  ],
+  "landsat_ee_id": "LANDSAT/LC08/C02/T1_L2/LC08_150039_20220315",
+  "sentinel_ee_id": "COPERNICUS/S2_SR_HARMONIZED/20220316T054639_20220316T055345_T42RYU",
+  "landsat_stac_id": "LC08_L2SP_150039_20220315_02_T1",
+  "sentinel_stac_id": "S2B_MSIL2A_20220316T054639_R048_T42RYU_20220316T192127",
+  "chirps_collection": "UCSB-CHG/CHIRPS/DAILY",
+  "grid_counts": {
+    "aoi": 2182859,
+    "joint": 2176013,
+    "landsat": 2182157,
+    "sentinel": 2176715
+  },
+  "grid_crs": "EPSG:32642",
+  "grid_transform": [
+    30,
+    0,
+    712470,
+    0,
+    -30,
+    3364740
+  ]
+}

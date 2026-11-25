@@ -1,0 +1,10 @@
+{
+  "date": "2024-04-29",
+  "crs": "EPSG:32643",
+  "source_transform": [30, 0, 103785, 0, -30, 3474615],
+  "west": 135375,
+  "north": 3366885,
+  "width_30m": 1674,
+  "height_30m": 1701,
+  "coverage_rule": "Every 90 m cell requires nine valid 30 m cells. Every 270 m cell requires nine valid 90 m cells."
+}
