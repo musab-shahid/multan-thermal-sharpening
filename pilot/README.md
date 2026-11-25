@@ -129,4 +129,6 @@ The single-block run is complete. On the same 3,969 reference cells, bicubic had
 
 The WorldCover overlay is complete at 90 m and 270 m. Mixed cells accounted for 29.2% of the scored block, and the coverage audit found substantially lower spatial support for built-up cells than for vegetation. [Class scores, coverage and overlay](worldcover/README.md)
 
-The next session will use the design pilot to build the 810 m coarse grid and compare the vegetation–temperature relationship at 270 m and 810 m by dominant land cover, with matched footprints and class counts.
+The 810 m grid is complete. Across 2,412 matched footprints, the pooled TsHARP temperature contrast over the same NDVI interval grew from 5.80 K at 270 m to 6.95 K at 810 m. [Matched fits by land cover and sensitivity to child labels](scale_check/README.md)
+
+The next pilot session will test how an 810 m fit transfers to 270 m and 90 m in the preselected April block. The second target gives a ninefold sharpening experiment with an observable temperature reference.

@@ -22,8 +22,8 @@ PILOT = ROOT / 'pilot'
 CELL_M, BIN_M, BINS = 270, 540, 46
 
 
-def read_pilot_grid(path, grid, size, *, predictors=False):
-    """Read a temperature raster or named predictor stack on the pilot lattice."""
+def read_pilot_grid(path, grid, size, *, predictors=False, band_names=()):
+    """Read a single raster or verify an ordered stack on the pilot lattice."""
     shape = (grid['height_30m']*30//size, grid['width_30m']*30//size)
     with tifffile.TiffFile(path) as tif:
         page = tif.pages[0]
@@ -32,11 +32,12 @@ def read_pilot_grid(path, grid, size, *, predictors=False):
         if (int(tif.geotiff_metadata['ProjectedCSTypeGeoKey']) != int(grid['crs'].split(':')[1])
                 or int(tif.geotiff_metadata['GTRasterTypeGeoKey']) != 1):
             raise ValueError(f'Wrong CRS or pixel convention in {path.name}')
-        if predictors:
+        expected_names = FEATURES if predictors else band_names
+        if expected_names:
             names = tuple(e.text for e in ElementTree.fromstring(page.tags[42112].value))
-            if names != FEATURES:
-                raise ValueError('Predictor names differ from the pilot definitions')
-            shape = (len(FEATURES), *shape)
+            if names != tuple(expected_names):
+                raise ValueError(f'Unexpected band names or order in {path.name}')
+            shape = (len(expected_names), *shape)
         raw = tif.asarray().astype(float)
         if raw.shape != shape:
             raise ValueError(f'Wrong dimensions in {path.name}')
