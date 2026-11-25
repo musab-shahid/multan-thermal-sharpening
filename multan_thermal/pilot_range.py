@@ -22,35 +22,45 @@ PILOT = ROOT / 'pilot'
 CELL_M, BIN_M, BINS = 270, 540, 46
 
 
-def load_parents(grid):
+def read_pilot_grid(path, grid, size, *, predictors=False):
+    """Read a temperature raster or named predictor stack on the pilot lattice."""
+    shape = (grid['height_30m']*30//size, grid['width_30m']*30//size)
+    with tifffile.TiffFile(path) as tif:
+        page = tif.pages[0]
+        np.testing.assert_array_equal(page.tags[33550].value, [size, size, 0])
+        np.testing.assert_array_equal(page.tags[33922].value, [0, 0, 0, grid['west'], grid['north'], 0])
+        if (int(tif.geotiff_metadata['ProjectedCSTypeGeoKey']) != int(grid['crs'].split(':')[1])
+                or int(tif.geotiff_metadata['GTRasterTypeGeoKey']) != 1):
+            raise ValueError(f'Wrong CRS or pixel convention in {path.name}')
+        if predictors:
+            names = tuple(e.text for e in ElementTree.fromstring(page.tags[42112].value))
+            if names != FEATURES:
+                raise ValueError('Predictor names differ from the pilot definitions')
+            shape = (len(FEATURES), *shape)
+        raw = tif.asarray().astype(float)
+        if raw.shape != shape:
+            raise ValueError(f'Wrong dimensions in {path.name}')
+        return np.where(raw == float(page.tags[42113].value), np.nan, raw)
+
+
+def load_parent_stack(grid):
     with (ROOT / 'design/analysis_dates.csv').open(newline='') as handle:
         design_dates = [r['landsat_date'] for r in csv.DictReader(handle) if r['analysis_role'] == 'design']
     if design_dates != [grid['date']]:
         raise ValueError('Raster date differs from the design-only allocation')
     directory = PILOT / 'rasters'
     inputs = [directory / n for n in ('coarse_270m_K.tif', 'predictors_270m.tif')]
-    shape = (grid['height_30m']//9, grid['width_30m']//9)
-    arrays = []
-    for path in inputs:
-        with tifffile.TiffFile(path) as tif:
-            page = tif.pages[0]
-            np.testing.assert_array_equal(page.tags[33550].value, [CELL_M, CELL_M, 0])
-            np.testing.assert_array_equal(page.tags[33922].value, [0, 0, 0, grid['west'], grid['north'], 0])
-            if int(tif.geotiff_metadata['ProjectedCSTypeGeoKey']) != int(grid['crs'].split(':')[1]):
-                raise ValueError(f'Wrong CRS in {path.name}')
-            if path == inputs[1]:
-                names = tuple(e.text for e in ElementTree.fromstring(page.tags[42112].value))
-                if names != FEATURES:
-                    raise ValueError('Predictor names differ from the pilot definitions')
-            raw = tif.asarray().astype(float)
-            if raw.shape[-2:] != shape:
-                raise ValueError('Wrong parent grid dimensions')
-            arrays.append(np.where(raw == float(page.tags[42113].value), np.nan, raw))
-    temperature, features = arrays
+    temperature = read_pilot_grid(inputs[0], grid, CELL_M)
+    features = read_pilot_grid(inputs[1], grid, CELL_M, predictors=True)
     ndvi = features[FEATURES.index('NDVI')]
     eligible = np.isfinite(temperature) & np.isfinite(features).all(axis=0) & (np.abs(ndvi) <= 1)
     hashes = {p.name: hashlib.sha256(p.read_bytes()).hexdigest() for p in inputs}
-    return temperature, ndvi, eligible, hashes
+    return temperature, features, eligible, hashes
+
+
+def load_parents(grid):
+    temperature, features, eligible, hashes = load_parent_stack(grid)
+    return temperature, features[FEATURES.index('NDVI')], eligible, hashes
 
 
 def fold_counts(eligible, side, buffer_m):

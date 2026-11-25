@@ -125,4 +125,6 @@ Run `python -m multan_thermal.pilot_support` from the project directory to repro
 
 ## Next session
 
-M1 has passed its synthetic tuning, isolation and aggregation checks. The next session will run B0, B1 and M1 on one supported block of the design-only April pilot. Verify identical scoring footprints, the parent-mean discrepancy and the predicted versus observed within-parent temperature spread before moving to the 32 evaluation dates. [M1 methods and checks](../README.md#random-forest-sharpening)
+The single-block run is complete. On the same 3,969 reference cells, bicubic had the lowest RMSE, while TsHARP and M1 matched parent means and amplified within-parent contrasts. [Pilot comparison, maps and reproducible sample](block_comparison/README.md)
+
+The next session will prepare the ESA WorldCover overlay on the frozen pilot grid and test the class-fraction and mixed-cell rules for later reporting by land cover. Keep the design-only comparison separate from evaluation scores.
