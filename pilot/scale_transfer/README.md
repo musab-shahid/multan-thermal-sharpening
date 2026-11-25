@@ -1,0 +1,11 @@
+# Held-out transfer from 810 m in the April design block
+
+## Protocol
+
+Recorded before generating these predictions. Use only the 29 April 2024 design pair and the previously selected 5.67 km block (row 4, column 3). Use the matched 810 m temperature and NDVI grids from the preceding scale check. The test block spans seven 810 m parents per side. Apply the frozen 22.14 km edge-to-edge buffer in metres to the 810 m parent footprints. Fit one pooled TsHARP regression on eligible 810 m training parents outside the buffer and record the support counts and coefficients. Require at least 100 training parents, two training blocks containing ten or more parents each, and ten test parents. Both baselines have fixed settings. There is no tuning in this diagnostic. [Original block selection](../block_comparison/README.md) · [Grid construction](../scale_check/README.md)
+
+Produce four predictions before opening either target temperature raster for scoring. Apply the same TsHARP coefficients directly to NDVI at 270 m and at 90 m. Add one constant per observed 810 m parent so its nine or 81 predicted children average to its temperature. The 90 m prediction takes only 810 m temperature and 90 m NDVI as image inputs to the fitted model. Bicubic uses the same observed 810 m temperature field, the existing Keys kernel and edge handling, evaluated directly at each target's cell centres with no mean correction.
+
+Score both methods on all children of exactly the same eligible 810 m test parents. Require identical prediction masks and check every reference mean against the stored 810 m observation within 0.00005 K. Require corrected predictions to reproduce it within 1e-10 K. Report RMSE, MAE, signed bias, unitless R², within-810 m spread and anomaly correlation. Report errors by the existing WorldCover label at the target resolution. [Land-cover rule](../../design/land_cover.md)
+
+As a same-target comparison, re-score the saved B0 and B1 predictions from the earlier 270→90 m run on the common 90 m cells. Check coordinates, mask coverage and reference values before comparing. That comparison changes the coarse input and the scale of the TsHARP fit together. The 810→270 m and 810→90 m scores also use different reference resolutions. All contrasts describe this one design date and block. The confirmatory bootstrap uses the separate evaluation cohort.
