@@ -1,0 +1,90 @@
+{
+  "pilot_date": "2024-04-29",
+  "input_sha256": {
+    "coarse_270m_K.tif": "51392d66b77e529a0002db3504322db453a24a0d189c2021755b8ed9c081c1bb",
+    "predictors_270m.tif": "d91a71d62dd7ae8c4fb8d9223d683191710f6e0436fb1fe895d7add6d920b7fd"
+  },
+  "eligible_parents": 23885,
+  "trend_intercept_at_centre_K": -0.1733141061169386,
+  "east_K_per_km": 0.06206595747307021,
+  "north_K_per_km": -0.05110296906042051,
+  "residual_variances_K2": {
+    "Raw": 3.656238724201147,
+    "Detrended": 2.842709576987239
+  },
+  "variance_fraction_explained": 0.22250438458217914,
+  "crossings_m": {
+    "Raw": {
+      "all": 22140,
+      "E-W": 21060,
+      "NE-SW": null,
+      "N-S": 18360,
+      "NW-SE": 12420
+    },
+    "Detrended": {
+      "all": 12420,
+      "E-W": 12420,
+      "NE-SW": null,
+      "N-S": 12420,
+      "NW-SE": 7560
+    }
+  },
+  "buffer_m": 22140,
+  "support_rule": {
+    "min_train_parents": 100,
+    "min_train_blocks": 2,
+    "min_parents_per_block": 10,
+    "min_inner_folds": 3
+  },
+  "layouts": {
+    "82": {
+      "block_width_m": 22140,
+      "occupied_outer": 8,
+      "supported_outer": 3,
+      "supported_test_parents": 4723,
+      "min_qualifying_inner_if_supported": 4
+    },
+    "164": {
+      "block_width_m": 44280,
+      "occupied_outer": 3,
+      "supported_outer": 0,
+      "supported_test_parents": 0,
+      "min_qualifying_inner_if_supported": null
+    },
+    "41": {
+      "block_width_m": 11070,
+      "occupied_outer": 24,
+      "supported_outer": 22,
+      "supported_test_parents": 22196,
+      "min_qualifying_inner_if_supported": 4
+    },
+    "21": {
+      "block_width_m": 5670,
+      "occupied_outer": 71,
+      "supported_outer": 66,
+      "supported_test_parents": 23429,
+      "min_qualifying_inner_if_supported": 9
+    }
+  },
+  "selected_width_parents": 21,
+  "zones": {
+    "0-5 km": {
+      "eligible": 1073,
+      "supported": 632,
+      "mean_raw_K": -0.05862530624838792,
+      "mean_detrended_K": 0.11359522406001163
+    },
+    "5-15 km": {
+      "eligible": 8404,
+      "supported": 8404,
+      "mean_raw_K": -0.2401851523923399,
+      "mean_detrended_K": -0.09017208878260854
+    },
+    "15+ km": {
+      "eligible": 14408,
+      "supported": 14393,
+      "mean_raw_K": 0.1444628660681721,
+      "mean_detrended_K": 0.04413649074907337
+    }
+  }
+}

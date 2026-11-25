@@ -1,0 +1,22 @@
+{
+  "design_date": "2024-04-29",
+  "analysis_grid": {
+    "crs": "EPSG:32643",
+    "upper_left_edge_easting_m": 135375,
+    "upper_left_edge_northing_m": 3366885,
+    "parent_size_m": 270,
+    "height_parents": 189,
+    "width_parents": 186
+  },
+  "block_parents": 21,
+  "block_width_m": 5670,
+  "buffer_m": 22140,
+  "buffer_definition": "Minimum Euclidean distance between training parent edge and full held-out block edge",
+  "inner_geometry": "Same width, origin and buffer, restricted to outer training parents",
+  "support_rule": {
+    "min_train_parents": 100,
+    "min_train_blocks": 2,
+    "min_parents_per_block": 10,
+    "min_inner_folds": 3
+  }
+}

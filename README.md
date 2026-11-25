@@ -32,7 +32,9 @@ The splitter holds out one occupied geographic block per fold. It partitions the
 
 The buffer is the shortest Euclidean distance in projected metres between the **edge of a candidate training parent and the edge of the held-out block**. The entire test block counts, including cloudy areas inside it. A positive buffer excludes touching parents, including those touching just a corner. A parent exactly at the requested minimum gap can train. Each fold returns three disjoint boolean masks on the parent grid: training, test and buffer. Each eligible parent appears in the test set once across folds. Every test parent contributes all nine of its 90 m children to the scoring mask.
 
-For example, this synthetic 9 × 9 grid has nine blocks. Its central fold holds out 9 parents (81 children), excludes 16 touching parents and retains 56 training parents. The April pilot produced a 22.14 km range crossing. Blocks and buffers of this size leave 27.9% of eligible pilot parents in a block with no training data. Smaller test blocks with the full buffer leave sparse support near the centre. Confirmatory geometry is pending a training-support decision. [Pilot variogram and fold counts](pilot/README.md#residual-variogram-and-fold-feasibility) · [Comparison rule](design/validation.md)
+The frozen evaluation design uses **5.67 km test blocks and a 22.14 km edge-to-edge buffer** for both outer and inner splits. Removing a geographic plane accounted for 22.3% of pilot residual variance. The raw residual range still determines the buffer. On 29 April, 66 of 71 outer blocks met the common fitting and tuning rules, covering 98.1% of eligible parents overall and 58.9% within 5 km of the study centre. Each evaluation date will have its own supported footprint. [Pilot maps and counts](pilot/README.md#spatial-trend-and-nested-training-support) · [Frozen geometry](design/spatial_geometry.json) · [Comparison rule](design/validation.md)
+
+In the synthetic example below the central fold holds out 9 parents (81 children), excludes 16 touching parents and retains 56 training parents.
 
 ```python
 import numpy as np
@@ -89,4 +91,4 @@ The default run uses the saved metadata and rebuilds the boundary and both CSVs 
 python scripts/scene_inventory.py --refresh
 ```
 
-AI assistance was used to prepare the study design, write and run the inventory and review scripts, inspect scene previews, document selection decisions, implement the single-date temperature and predictor pipelines, and write and test the baselines, spatial splitter and pilot variogram analysis. The saved images, code, tests and notes allow the author to audit this work.
+AI assistance was used to prepare the study design, write and run the inventory and review scripts, inspect scene previews, document selection decisions, implement the single-date temperature and predictor pipelines, and write and test the baselines, spatial splitter, variogram and nested training-support analysis. The saved images, code, tests and notes allow the author to audit this work.

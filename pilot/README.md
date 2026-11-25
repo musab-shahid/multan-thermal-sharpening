@@ -87,7 +87,7 @@ All four layouts use the **same 22.14 km edge-to-edge buffer**. Counts refer to 
 | 11.07 km, exploratory | 24 | 0 | 10,189.5 | 1,681 |
 | 5.67 km, exploratory | 71 | 5 | 10,363 | 0 |
 
-The primary layout cannot score block (1, 1), which contains 27.9% of eligible pilot parents. Dropping it would change the geographic population in the comparison. With 5.67 km blocks, all 71 folds have some training data, but block (4, 4) has five training parents for 441 test parents. Four boundary blocks also contain fewer than ten test parents. A nonempty mask alone is insufficient evidence for a trainable and tunable random forest. Confirmatory geometry is still open. [Per-block counts, curve crossings and input hashes](range_checks.json)
+The primary layout cannot score block (1, 1), which contains 27.9% of eligible pilot parents. Dropping it would change the geographic population in the comparison. With 5.67 km blocks, all 71 folds have some training data, but block (4, 4) has five training parents for 441 test parents. Four boundary blocks also contain fewer than ten test parents. This prompted the nested training-support audit below. [Per-block counts, curve crossings and input hashes](range_checks.json)
 
 Git commit `96006fd` recorded the pilot/reserve allocation, range-selection rule and paired comparisons before fitting. The analysis read only the two coarse GeoTIFFs. To reproduce it from the project directory, run the commands below after building those rasters. [Design record](../design/validation.md) · [Analysis manifest](../design/analysis_dates.csv)
 
@@ -96,6 +96,33 @@ python -m multan_thermal.pilot_range
 python -m pytest -q
 ```
 
+## Spatial trend and nested training support
+
+Across the April pilot, raw TsHARP residuals increased by 0.062 K per km eastward and decreased by 0.051 K per km northward in a fitted plane. Its in-sample fit accounted for **22.3% of residual variance**, which fell from 3.656 to 2.843 K² after subtracting the plane. Using the same pairs and each series' own variance, the all-directions crossing fell from **22.14 to 12.42 km**. The northeast–southwest curve still did not sustain its threshold within 24.84 km. The geographic gradient accounts for part of the long-range pattern on this date. It has no role in the predictor set or in held-out predictions. [Diagnostic curves](spatial_support/variograms.csv)
+
+![Coarse pilot residual maps before and after removing a plane, the supported test area, and the normalized empirical variograms](spatial_support/pilot_support.png)
+
+Each candidate kept the raw 22.14 km edge buffer in **both** levels of validation. The support minima and width-selection rule were committed before this follow-up audit. Count one training block when at least ten parents remain in it. For a fit require at least 100 parents and two such blocks. For tuning require at least three qualifying inner validation blocks, each containing at least ten test parents. The same ten-parent minimum applies to the outer test block. These are study design choices. Future date masks will determine where the comparison can be scored. [Rules and rationale](../design/validation.md)
+
+| Block width | Outer folds supported / occupied | Supported test parents | Eligible pilot area retained |
+| --- | ---: | ---: | ---: |
+| 22.14 km | 3 / 8 | 4,723 | 19.8% |
+| 44.28 km | 0 / 3 | 0 | 0.0% |
+| 11.07 km | 22 / 24 | 22,196 | 92.9% |
+| **5.67 km** | **66 / 71** | **23,429** | **98.1%** |
+
+At the selected width, supported outer fits had **13–48** qualifying training blocks and **9–47** qualifying inner validation blocks. Across the 2,305 qualifying inner splits in those outer folds, inner fits had 2–36 qualifying training blocks and 102–10,413 parents. The omitted central block had only five training parents after buffering and zero qualifying inner folds. It accounts for 441 of the 456 omitted test parents. Four boundary blocks accounted for the remaining 15 because each held fewer than ten test parents. [Per-outer-fold counts](spatial_support/outer_folds.csv) · [Per-inner-split counts](spatial_support/inner_folds.csv)
+
+| Projected distance from study centre | Eligible parents | Supported parents | Eligible area retained | Mean raw residual |
+| --- | ---: | ---: | ---: | ---: |
+| Under 5 km | 1,073 | 632 | 58.9% | −0.059 K |
+| 5 to under 15 km | 8,404 | 8,404 | 100.0% | −0.240 K |
+| 15 km and beyond | 14,408 | 14,393 | 99.9% | +0.144 K |
+
+The centre and outer fringe are defined here by distance from the study centre. Land-cover class results require the separate WorldCover overlay. A positive residual means the observed coarse temperature was warmer than its TsHARP estimate. White areas on the maps had no eligible parent. The map and counts explain why high overall coverage alone is inadequate for a claim about central Multan. [Audit values](spatial_support/audit.json) · [Frozen geometry](../design/spatial_geometry.json)
+
+Run `python -m multan_thermal.pilot_support` from the project directory to reproduce the audit and figure from the two pilot GeoTIFFs and the previous range report. Run `python -m pytest -q` for the synthetic checks.
+
 ## Next session
 
-Use the design pilot to examine how residuals vary across the city and agricultural fringe and whether a broad spatial trend contributes to the long range. Quantify how many distinct training blocks survive the outer and inner buffers for the intended models. Set an explicit rule for unsupported folds and the reporting footprint before freezing confirmatory geometry in Git. Keep the 32 evaluation dates out of those choices.
+Implement the random-forest downscaler with the shared parent-mean correction on synthetic rasters. Exercise the frozen support rule during training-only tuning, then verify the correction and fit isolation before using evaluation imagery.
