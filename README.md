@@ -14,6 +14,8 @@ The same-date Sentinel-2 reflectances and indices now share these grids. Complet
 
 ## Sharpening baselines
 
+ESA WorldCover 2021 is aligned to both pilot grids. The 90 m land-cover report accounts for all 3,969 scored cells, including 1,157 mixed cells. The design block had no dominant permanent-water cells. [Overlay, class scores and spatial coverage](pilot/worldcover/README.md) · [Frozen reporting rules](design/land_cover.md)
+
 The first real-raster check covers a single preselected April 29 design block. Bicubic, TsHARP and M1 scored the same 3,969 aggregated Landsat reference cells at 90 m. Bicubic had the lowest RMSE there (0.795 K). M1 and TsHARP reproduced observed coarse means but exaggerated within-parent temperature contrasts. [Pilot comparison and maps](pilot/block_comparison/README.md)
 
 **B0, bicubic interpolation.** The baseline interpolates observed parent temperatures onto a grid with three children per axis using separable Keys cubic convolution (`a = −0.5`). The middle child lies at the parent centre. At the raster boundary, the kernel repeats the outermost sample. For a kernel overlapping a missing temperature, it uses the nearest finite coarse temperature in coarse-grid Euclidean distance as a temporary input. Children of missing or ineligible parents remain masked. This edge policy keeps neighbouring eligible parents in the paired comparison. Bicubic receives no parent-mean correction. [Implementation](multan_thermal/baselines.py)
@@ -108,4 +110,4 @@ The default run uses the saved metadata and rebuilds the boundary and both CSVs 
 python scripts/scene_inventory.py --refresh
 ```
 
-AI assistance was used to prepare the study design, write and run the inventory and review scripts, inspect scene previews, document selection decisions, implement the single-date temperature and predictor pipelines, write and test the sharpening and validation code, and run and document the single-block pilot comparison. The saved images, code, tests and notes allow the author to audit this work.
+AI assistance was used to prepare the study design, write and run the inventory and review scripts, inspect scene previews, document selection decisions, implement the single-date temperature, predictor and land-cover pipelines, write and test the sharpening and validation code, and run and document the pilot comparison and class reports. The saved images, code, tests and notes allow the author to audit this work.

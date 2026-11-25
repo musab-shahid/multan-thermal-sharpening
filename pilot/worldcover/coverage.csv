@@ -1,0 +1,9 @@
+group,eligible_children,supported_children,single_block_scored_children,unsupported_children
+built_up,18760,16263,1489,2497
+vegetation,155849,155211,1252,638
+bare_sparse,6566,6460,71,106
+water,1750,1750,0,0
+other,0,0,0,0
+mixed,32040,31177,1157,863
+unmapped,0,0,0,0
+all,214965,210861,3969,4104

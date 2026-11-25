@@ -127,4 +127,6 @@ Run `python -m multan_thermal.pilot_support` from the project directory to repro
 
 The single-block run is complete. On the same 3,969 reference cells, bicubic had the lowest RMSE, while TsHARP and M1 matched parent means and amplified within-parent contrasts. [Pilot comparison, maps and reproducible sample](block_comparison/README.md)
 
-The next session will prepare the ESA WorldCover overlay on the frozen pilot grid and test the class-fraction and mixed-cell rules for later reporting by land cover. Keep the design-only comparison separate from evaluation scores.
+The WorldCover overlay is complete at 90 m and 270 m. Mixed cells accounted for 29.2% of the scored block, and the coverage audit found substantially lower spatial support for built-up cells than for vegetation. [Class scores, coverage and overlay](worldcover/README.md)
+
+The next session will use the design pilot to build the 810 m coarse grid and compare the vegetation–temperature relationship at 270 m and 810 m by dominant land cover, with matched footprints and class counts.

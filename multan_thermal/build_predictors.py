@@ -29,9 +29,9 @@ def thermal_template(path, grid, size):
     return np.isfinite(pixels) & (pixels != NODATA), geo
 
 
-def write_stack(path, features, geo):
+def write_stack(path, features, geo, band_names=FEATURES):
     metadata = ET.Element('GDALMetadata')
-    for i, name in enumerate(FEATURES):
+    for i, name in enumerate(band_names):
         ET.SubElement(metadata, 'Item', name='DESCRIPTION', sample=str(i), role='description').text = name
     tags = [(key, 'H' if key == 34735 else 'd', len(value), value, False) for key, value in geo.items()]
     tags.extend([(42112, 's', 0, ET.tostring(metadata, encoding='ascii').decode(), False),
@@ -45,9 +45,9 @@ def write_stack(path, features, geo):
         for key, value in geo.items():
             np.testing.assert_array_equal(page.tags[key].value, value)
         labels = ET.fromstring(page.tags[42112].value)
-        if (tuple(el.text for el in labels) != FEATURES or page.samplesperpixel != len(FEATURES)
+        if (tuple(el.text for el in labels) != tuple(band_names) or page.samplesperpixel != len(band_names)
                 or float(page.tags[42113].value) != NODATA):
-            raise ValueError('Incorrect predictor band labels or nodata')
+            raise ValueError('Incorrect raster band labels or nodata')
 
 
 def main():

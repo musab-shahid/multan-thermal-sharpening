@@ -1,0 +1,71 @@
+{
+  "asset": "ESA/WorldCover/v200/2021",
+  "source_year": 2021,
+  "scene_date": "2024-04-29",
+  "temporal_status": "historical label; change unverified",
+  "source_projection": {
+    "type": "Projection",
+    "crs": "EPSG:4326",
+    "transform": [
+      8.333333333333333e-05,
+      0,
+      -180,
+      0,
+      -8.333333333333333e-05,
+      84
+    ]
+  },
+  "dominance": 0.75,
+  "fraction_band_order": [
+    "built_up",
+    "vegetation",
+    "bare_sparse",
+    "water",
+    "other",
+    "unknown"
+  ],
+  "class_order": [
+    "built_up",
+    "vegetation",
+    "bare_sparse",
+    "water",
+    "other",
+    "mixed",
+    "unmapped"
+  ],
+  "grid": {
+    "date": "2024-04-29",
+    "crs": "EPSG:32643",
+    "source_transform": [
+      30,
+      0,
+      103785,
+      0,
+      -30,
+      3474615
+    ],
+    "west": 135375,
+    "north": 3366885,
+    "width_30m": 1674,
+    "height_30m": 1701,
+    "coverage_rule": "Every 90 m cell requires nine valid 30 m cells. Every 270 m cell requires nine valid 90 m cells."
+  },
+  "check_block": [
+    4,
+    3
+  ],
+  "check_parents": 441,
+  "direct270_max_abs_fraction_difference": 3.973642981325298e-08,
+  "direct270_disagreeing_labels": 0,
+  "max_fraction_sum_error_90m": 4.470348358154297e-08,
+  "max_fraction_sum_error_270m": 2.3386544700798595e-08,
+  "eligible_parent_class_counts": {
+    "built_up": 1620,
+    "vegetation": 17125,
+    "bare_sparse": 370,
+    "water": 89,
+    "other": 0,
+    "mixed": 4681,
+    "unmapped": 0
+  }
+}
