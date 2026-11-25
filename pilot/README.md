@@ -70,6 +70,32 @@ python -m multan_thermal.build_predictors --input ../.tools/multan-pilot-2024042
 python -m pytest -q
 ```
 
+## Residual variogram and fold feasibility
+
+The April 29 pilot gives an **operational range of 22.14 km**. Fitting TsHARP to 23,885 eligible 270 m parents gave the coarse relation `T = 284.611 + 33.168 × (1 − NDVI)^0.625` in kelvin. We analysed the residuals before parent correction. Their sample variance was 3.656 K². The all-directions curve first sustained the specified 95% threshold (3.473 K²) in the bin ending at 22.14 km. It was still rising near the maximum lag. Directional crossings were 12.42 km northwest–southeast, 18.36 km north–south and 21.06 km east–west. The northeast–southwest curve stayed below the shared threshold throughout. These measurements come from one clear spring date.
+
+![Empirical semivariograms for coarse pilot residuals across all directions and in four compass sectors](variogram.png)
+
+The estimator used all 175,478,258 distinct pairs within 24.84 km and 540 m distance bins. Points are plotted at bin midpoints and the vertical line marks the upper edge used by the selection rule. Linear cross-correlations on the masked raster give the pairwise sums to numerical precision. Direct enumeration on a synthetic masked grid independently verifies every directional count and semivariance. The pairs share pixels and cannot serve as independent bootstrap units. [Empirical bins](variogram.csv) · [Estimator tests](../tests/test_variogram.py)
+
+All four layouts use the **same 22.14 km edge-to-edge buffer**. Counts refer to eligible 270 m parents. The first two layouts follow the rule recorded before fitting. The smaller widths were explored after the primary layout produced an empty training fold.
+
+| Block width | Occupied blocks | Minimum training parents | Median training parents | Test parents in folds with no training |
+| --- | ---: | ---: | ---: | ---: |
+| 22.14 km, primary | 8 | 0 | 7,255.5 | 6,666 |
+| 44.28 km, double width | 3 | 0 | 8,590 | 20,369 |
+| 11.07 km, exploratory | 24 | 0 | 10,189.5 | 1,681 |
+| 5.67 km, exploratory | 71 | 5 | 10,363 | 0 |
+
+The primary layout cannot score block (1, 1), which contains 27.9% of eligible pilot parents. Dropping it would change the geographic population in the comparison. With 5.67 km blocks, all 71 folds have some training data, but block (4, 4) has five training parents for 441 test parents. Four boundary blocks also contain fewer than ten test parents. A nonempty mask alone is insufficient evidence for a trainable and tunable random forest. Confirmatory geometry is still open. [Per-block counts, curve crossings and input hashes](range_checks.json)
+
+Git commit `96006fd` recorded the pilot/reserve allocation, range-selection rule and paired comparisons before fitting. The analysis read only the two coarse GeoTIFFs. To reproduce it from the project directory, run the commands below after building those rasters. [Design record](../design/validation.md) · [Analysis manifest](../design/analysis_dates.csv)
+
+```sh
+python -m multan_thermal.pilot_range
+python -m pytest -q
+```
+
 ## Next session
 
-The buffered spatial splitter has passed its synthetic checks. The next session will use a design-only pilot to estimate the spatial range of coarse TsHARP residuals from an empirical variogram and assess feasible block widths and buffers. If 29 April is used for this choice, record it as a design date and document the substitution of the reviewed 23 May 2024 reserve before confirmatory scoring. Freeze the split design, comparison rule and treatment of the pilot date in Git before scoring real data. [Splitter methods and tests](../README.md#buffered-spatial-validation) · [Selection log](../review/scene_review.csv)
+Use the design pilot to examine how residuals vary across the city and agricultural fringe and whether a broad spatial trend contributes to the long range. Quantify how many distinct training blocks survive the outer and inner buffers for the intended models. Set an explicit rule for unsupported folds and the reporting footprint before freezing confirmatory geometry in Git. Keep the 32 evaluation dates out of those choices.

@@ -4,7 +4,7 @@ The experiment will evaluate sharpening from 270 m to a 90 m grid against Landsa
 
 ## Reviewed scene set
 
-The scene review selected **32 primary Landsat–Sentinel-2 pairs** across 2022–2025, two per year and season. Two further pairs passed as reserves, three were held for uncertain atmospheric quality and three were excluded. The review log records the actual Earth Engine asset IDs, coverage, acquisition gaps, rainfall and reasons for all 40 decisions. Filter `selection` to `primary` for the analysis set. [Review log](review/scene_review.csv) · [Review methods and findings](review/README.md)
+The scene review selected **32 primary Landsat–Sentinel-2 pairs** across 2022–2025. Two further pairs passed as reserves, three were held for uncertain atmospheric quality and three were excluded. The 29 April 2024 primary pair is now reserved for design. The reviewed 23 May 2024 Landsat / 24 May Sentinel-2 pair took its place, keeping two evaluation dates per year and season. Use `analysis_role=evaluation` in the analysis manifest for the 32 intended evaluation pairs. The review log preserves all 40 original screening decisions. [Analysis manifest](design/analysis_dates.csv) · [Review log](review/scene_review.csv)
 
 ## Single-date aggregation pilot
 
@@ -32,7 +32,7 @@ The splitter holds out one occupied geographic block per fold. It partitions the
 
 The buffer is the shortest Euclidean distance in projected metres between the **edge of a candidate training parent and the edge of the held-out block**. The entire test block counts, including cloudy areas inside it. A positive buffer excludes touching parents, including those touching just a corner. A parent exactly at the requested minimum gap can train. Each fold returns three disjoint boolean masks on the parent grid: training, test and buffer. Each eligible parent appears in the test set once across folds. Every test parent contributes all nine of its 90 m children to the scoring mask.
 
-For example, this synthetic 9 × 9 grid has nine blocks. Its central fold holds out 9 parents (81 children), excludes 16 touching parents and retains 56 training parents. The example dimensions exercise the geometry. Multan's block width and buffer are pending the pilot residual variogram.
+For example, this synthetic 9 × 9 grid has nine blocks. Its central fold holds out 9 parents (81 children), excludes 16 touching parents and retains 56 training parents. The April pilot produced a 22.14 km range crossing. Blocks and buffers of this size leave 27.9% of eligible pilot parents in a block with no training data. Smaller test blocks with the full buffer leave sparse support near the centre. Confirmatory geometry is pending a training-support decision. [Pilot variogram and fold counts](pilot/README.md#residual-variogram-and-fold-feasibility) · [Comparison rule](design/validation.md)
 
 ```python
 import numpy as np
@@ -89,4 +89,4 @@ The default run uses the saved metadata and rebuilds the boundary and both CSVs 
 python scripts/scene_inventory.py --refresh
 ```
 
-AI assistance was used to prepare the study design, write and run the inventory and review scripts, inspect scene previews, document selection decisions, implement the single-date temperature and optical predictor pipelines, and write and test the sharpening baselines and buffered spatial splitter. The saved images, code, tests and notes allow the author to audit this work.
+AI assistance was used to prepare the study design, write and run the inventory and review scripts, inspect scene previews, document selection decisions, implement the single-date temperature and predictor pipelines, and write and test the baselines, spatial splitter and pilot variogram analysis. The saved images, code, tests and notes allow the author to audit this work.
