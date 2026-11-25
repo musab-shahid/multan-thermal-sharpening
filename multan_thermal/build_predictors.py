@@ -57,14 +57,21 @@ def main():
     pilot = ROOT / 'pilot'
     grid = json.loads((pilot / 'grid.json').read_text())
     scene = json.loads((ROOT / 'review/ee_checks' / (grid['date'] + '.json')).read_text())
-    with np.load(args.input, allow_pickle=False) as cache:
+    report = build_predictors(args.input, grid, scene, pilot/'rasters')
+    (pilot / 'predictor_checks.json').write_text(json.dumps(report, indent=2, allow_nan=False)+'\n', encoding='utf-8')
+    print(f"Full cells at 90 m: {report['90m']['all_predictors']}; at 270 m: {report['270m']['all_predictors']}")
+    print(f"Paired 90 m cells: {report['paired_90m_cells']}")
+
+
+def build_predictors(input_path, grid, scene, directory):
+    """Rebuild a pair's optical stacks against its own persisted thermal grids."""
+    with np.load(input_path, allow_pickle=False) as cache:
         if json.loads(cache['grid'].item()) != grid or cache['sentinel'].item() != scene['sentinel_ee_id']:
             raise ValueError('Wrong grid or scene in the optical cache')
         means = cache['means']
         projections = json.loads(cache['projections'].item())
         window = check_window(grid, projections, cache['window_origin'], cache['native_10'],
                               cache['native_20'], means)
-    directory = pilot / 'rasters'
     thermal90, geo90 = thermal_template(directory / 'reference_90m_K.tif', grid, 90)
     thermal270, geo270 = thermal_template(directory / 'coarse_270m_K.tif', grid, 270)
     if means.shape != thermal90.shape or not np.isin(means['invalid'], [0, 1]).all():
@@ -78,21 +85,20 @@ def main():
               'band_order': FEATURES, 'native_overlap_check': window}
     for size, cube, surface, geo in ((90, fine, thermal90, geo90), (270, coarse, thermal270, geo270)):
         eligible = np.isfinite(cube[0])
-        if not eligible.any() or (eligible & ~surface).any():
+        if (eligible & ~surface).any():
             raise ValueError('Invalid predictor coverage')
         np.testing.assert_array_equal(np.isfinite(cube), np.broadcast_to(eligible, cube.shape))
         if (np.abs(cube[3:, eligible]) > 1 + 1e-12).any():
             raise ValueError('Index out of range')
         write_stack(directory / f'predictors_{size}m.tif', cube, geo)
-        report[f'{size}m'] = {'thermal_cells': int(surface.sum()), 'all_predictors': int(eligible.sum()),
-                             'min_max': {name: [float(b[eligible].min()), float(b[eligible].max())]
-                                         for name, b in zip(FEATURES, cube)}}
+        count = int(eligible.sum())
+        bounds = {name: [float(b[eligible].min()), float(b[eligible].max())] if count else None
+                  for name, b in zip(FEATURES, cube)}
+        report[f'{size}m'] = {'thermal_cells': int(surface.sum()), 'all_predictors': count, 'min_max': bounds}
     report.update({'lost_90m_to_optical_mask': int((thermal90 & ~optical).sum()),
                    'lost_90m_to_undefined_indices': int((thermal90 & optical & ~np.isfinite(fine[0])).sum()),
                    'paired_90m_cells': int(paired.sum()), 'thermal_only_paired_90m_cells': int(thermal270.sum()*9)})
-    (pilot / 'predictor_checks.json').write_text(json.dumps(report, indent=2, allow_nan=False)+'\n', encoding='utf-8')
-    print(f"Full cells at 90 m: {report['90m']['all_predictors']}; at 270 m: {report['270m']['all_predictors']}")
-    print(f"Paired 90 m cells: {report['paired_90m_cells']}")
+    return report
 
 
 if __name__ == '__main__':

@@ -54,7 +54,7 @@ def direct_check(stored, dn, valid, factor):
     full = count == factor**2
     np.testing.assert_array_equal(stored != NODATA, full)
     if not full.any():
-        raise ValueError('No fully supported cells on the pilot grid')
+        return None, count
     direct = sums[full] / factor**2 * SCALE_K + OFFSET_K
     error = np.abs(stored[full].astype(np.float64) - direct)
     np.testing.assert_allclose(error, 0, rtol=0, atol=3.1e-5)
@@ -67,13 +67,28 @@ def main():
     args = parser.parse_args()
     grid = json.loads((ROOT / 'pilot/grid.json').read_text())
     scene = json.loads((ROOT / 'review/ee_checks' / (grid['date'] + '.json')).read_text())
-    with np.load(args.input, allow_pickle=False) as cache:
+    report = build_thermal(args.input, grid, scene, ROOT/'pilot/rasters', sample_path=ROOT/'pilot/sample.npz')
+    (ROOT / 'pilot/checks.json').write_text(json.dumps(report, indent=2) + '\n', encoding='utf-8')
+    print(json.dumps(report, indent=2))
+
+
+def build_thermal(input_path, grid, scene, directory, *, sample_path=None):
+    """Build and check the 90/270 m thermal grids from one matched source cache."""
+    with np.load(input_path, allow_pickle=False) as cache:
         if (json.loads(cache['grid'].item()) != grid or cache['landsat'].item() != scene['landsat_ee_id']
                 or cache['sentinel'].item() != scene['sentinel_ee_id']):
             raise ValueError('Cache differs from the pilot grid or acquisitions')
         raw = cache['pixels']
+        source = json.loads(cache['source_projection'].item()) if 'source_projection' in cache else None
     if raw.shape != (grid['height_30m'], grid['width_30m']):
         raise ValueError('Unexpected source raster shape')
+    if not all(np.isin(raw[key], [0, 1]).all() for key in ('aoi', 'sentinel')):
+        raise ValueError('Invalid AOI or optical mask in the source cache')
+    if source is not None:
+        sx, rx, x0, ry, sy, y0 = source['transform']
+        if (source['crs'] != grid['crs'] or (sx, rx, ry, sy) != (30, 0, 0, -30)
+                or (grid['west']-x0) % 30 or (grid['north']-y0) % 30):
+            raise ValueError('Source Landsat pixels do not align with the frozen lattice')
     sx, rx, x0, ry, sy, y0 = grid['source_transform']
     if (sx, rx, ry, sy) != (30, 0, 0, -30):
         raise ValueError('Unsupported source grid')
@@ -87,12 +102,13 @@ def main():
     temperature = np.where(valid, raw['dn'] * SCALE_K + OFFSET_K, np.nan)
     reference, n30 = complete_mean(temperature)
     coarse, n90 = complete_mean(reference)
-    directory = ROOT / 'pilot/rasters'
     directory.mkdir(parents=True, exist_ok=True)
     report = {'date': grid['date'], 'landsat': scene['landsat_ee_id'], 'sentinel': scene['sentinel_ee_id'],
               'grid_30m_aoi_cells': int(inside.sum()), 'landsat_valid_in_aoi': int((inside & thermal).sum()),
               'sentinel_valid_in_aoi': int((inside & optical).sum()), 'joint_valid_30m': int(valid.sum()),
               'positive_dn_below_293_in_aoi': int((inside & (raw['dn'] > 0) & (raw['dn'] < 293)).sum())}
+    if source is not None:
+        report['source_projection'] = source
     for size, values, children, name in ((90, reference, n30, 'reference'),
                                          (270, coarse, n90, 'coarse')):
         stored = save_and_check(directory / f'{name}_{size}m_K.tif', values, grid, size, True)
@@ -118,14 +134,12 @@ def main():
     report['paired_fraction_of_aoi_30m_cells'] = float(common.sum() * 9 / inside.sum())
     # A small western AOI window includes complete, partial and empty groups.
     row, col = 92, 18  # 270 m grid, zero based
-    np.savez_compressed(ROOT / 'pilot/sample.npz',
-                        raw=raw[9*row:9*(row+3), 9*col:9*(col+3)],
-                        reference_K=reference[3*row:3*(row+3), 3*col:3*(col+3)],
-                        coarse_K=coarse[row:row+3, col:col+3],
-                        west=grid['west'] + col*270, north=grid['north'] - row*270,
-                        crs=grid['crs'])
-    (ROOT / 'pilot/checks.json').write_text(json.dumps(report, indent=2) + '\n', encoding='utf-8')
-    print(json.dumps(report, indent=2))
+    if sample_path is not None:
+        np.savez_compressed(sample_path, raw=raw[9*row:9*(row+3), 9*col:9*(col+3)],
+                            reference_K=reference[3*row:3*(row+3), 3*col:3*(col+3)],
+                            coarse_K=coarse[row:row+3, col:col+3],
+                            west=grid['west'] + col*270, north=grid['north'] - row*270, crs=grid['crs'])
+    return report
 
 
 if __name__ == '__main__':

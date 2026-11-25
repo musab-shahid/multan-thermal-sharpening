@@ -133,4 +133,4 @@ The 810 m grid is complete. Across 2,412 matched footprints, the pooled TsHARP t
 
 The April block now has direct 810→270 m and 810→90 m tests. Bicubic had the lower RMSE at both targets. With 810 m input, TsHARP amplified within-parent variation at 90 m by a factor of 2.54 in standard deviation. [Scale-transfer report, error maps and sample](scale_transfer/README.md)
 
-The next session will prepare the 3 February 2022 Landsat / 4 February Sentinel-2 evaluation pair on the frozen grid and count the blocks that meet the training and testing support rules. This establishes the first evaluation date's usable footprint before scoring.
+The February 2022 pair is ready for evaluation. Its frozen footprint contains 69 supported blocks and 234,747 reference cells. The next session will start the paired B0, B1 and M1 comparison on that footprint. [February coverage audit](../evaluation/2022-02-03/README.md)

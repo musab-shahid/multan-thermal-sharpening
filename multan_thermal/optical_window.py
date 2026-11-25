@@ -13,6 +13,7 @@ def check_window(grid, projections, origin, native10, native20, means):
     cell = Polygon([transform.transform(x, y) for x, y in corners])
     out = {'row_90m': row, 'column_90m': col, 'bands': {}}
     wx, ny = origin
+    native_valid = True
     for pixels, size in ((native10, 10), (native20, 20)):
         weights = np.zeros(pixels.shape)
         for r, c in np.ndindex(pixels.shape):
@@ -22,18 +23,20 @@ def check_window(grid, projections, origin, native10, native20, means):
         overlaps = weights > 0
         for name in pixels.dtype.names:
             if name == 'SCL':
-                if not np.isin(pixels[name][overlaps], [4, 5, 6]).all():
-                    raise ValueError('Verification cell contains invalid SCL')
+                native_valid &= bool(np.isin(pixels[name][overlaps], [4, 5, 6]).all())
                 continue
             if (pixels[name][overlaps] < 0).any():
-                raise ValueError(f'Verification cell contains missing {name}')
+                native_valid = False
+                continue
             exact = np.average(pixels[name][overlaps], weights=weights[overlaps]) * .0001
             gee = float(means[name][row, col]) * .0001
             out['bands'][name] = {'source_pixels': int(overlaps.sum()),
                                   'native_overlap_mean': float(exact), 'earth_engine_mean': gee,
                                   'absolute_difference': float(abs(gee-exact))}
-    if means['invalid'][row, col] != 0:
+    if means['invalid'][row, col] != int(not native_valid):
         raise ValueError('Native sample disagrees with the exported validity flag')
+    if not native_valid:
+        out['status'] = 'mask verified; centre cell ineligible'
     if any(band['absolute_difference'] > 1e-5 for band in out['bands'].values()):
         raise ValueError(f'Native area check exceeded 0.00001 reflectance: {out}')
     return out

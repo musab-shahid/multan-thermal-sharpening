@@ -9,7 +9,10 @@ from tempfile import NamedTemporaryFile
 import ee
 import numpy as np
 
-from review_scenes import masks
+if __package__:
+    from .review_scenes import masks
+else:
+    from review_scenes import masks
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -21,13 +24,19 @@ def main():
     args = parser.parse_args()
     grid = json.loads((ROOT / "pilot/grid.json").read_text())
     evidence = json.loads((ROOT / "review/ee_checks" / (grid['date'] + '.json')).read_text())
-    feature = json.loads((ROOT / "inventory/study_area.geojson").read_text())
     ee.Initialize(project=args.project)
+    download(grid, evidence, args.output)
+
+
+def download(grid, evidence, output):
+    feature = json.loads((ROOT / "inventory/study_area.geojson").read_text())
     landsat = ee.Image(evidence['landsat_ee_id'])
     sentinel = ee.Image(evidence['sentinel_ee_id'])
     projection = landsat.select('ST_B10').projection().getInfo()
-    if projection['crs'] != grid['crs'] or projection['transform'] != grid['source_transform']:
-        raise ValueError(f"Source projection differs from the pilot grid: {projection}")
+    sx, rx, west, ry, sy, north = projection['transform']
+    if (projection['crs'] != grid['crs'] or (sx, rx, ry, sy) != (30, 0, 0, -30)
+            or (grid['west'] - west) % 30 or (grid['north'] - north) % 30):
+        raise ValueError(f"Landsat pixels do not align with the frozen 30 m lattice: {projection}")
     aoi = ee.Geometry(feature['geometry'])
     stack = ee.Image.cat(
         landsat.select('ST_B10').unmask(0, False).rename('dn').toUint16(),
@@ -52,13 +61,14 @@ def main():
         strips.append(strip)
         print(f"Fetched rows {row + 1} through {row + rows} of {height}", flush=True)
     raw = np.concatenate(strips)
-    args.output.parent.mkdir(parents=True, exist_ok=True)
-    with NamedTemporaryFile(dir=args.output.parent, suffix='.npz', delete=False) as handle:
+    output.parent.mkdir(parents=True, exist_ok=True)
+    with NamedTemporaryFile(dir=output.parent, suffix='.npz', delete=False) as handle:
         temp = Path(handle.name)
     try:
         np.savez_compressed(temp, pixels=raw, grid=json.dumps(grid, sort_keys=True),
-                            landsat=evidence['landsat_ee_id'], sentinel=evidence['sentinel_ee_id'])
-        os.replace(temp, args.output)
+                            landsat=evidence['landsat_ee_id'], sentinel=evidence['sentinel_ee_id'],
+                            source_projection=json.dumps(projection))
+        os.replace(temp, output)
     finally:
         temp.unlink(missing_ok=True)
 

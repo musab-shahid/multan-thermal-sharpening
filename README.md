@@ -6,6 +6,10 @@ The experiment will evaluate sharpening from 270 m to a 90 m grid against Landsa
 
 The scene review selected **32 primary Landsat–Sentinel-2 pairs** across 2022–2025. Two further pairs passed as reserves, three were held for uncertain atmospheric quality and three were excluded. The 29 April 2024 primary pair is now reserved for design. The reviewed 23 May 2024 Landsat / 24 May Sentinel-2 pair took its place, keeping two evaluation dates per year and season. Use `analysis_role=evaluation` in the analysis manifest for the 32 intended evaluation pairs. The review log preserves all 40 original screening decisions. [Analysis manifest](design/analysis_dates.csv) · [Review log](review/scene_review.csv)
 
+## First evaluation pair
+
+The first evaluation pair, Landsat on 3 February 2022 and Sentinel-2 on 4 February, is ready for scoring on 69 of 75 occupied blocks. The supported blocks cover 98.2% of eligible area overall and 58.7% within 5 km of the study centre. This February footprint was recorded before scoring. [Evaluation inputs, coverage map and exclusions](evaluation/2022-02-03/README.md)
+
 ## Single-date aggregation pilot
 
 The 29 April 2024 pair has a verified 90 m Landsat reference and 270 m coarse input on the native Landsat grid. Requiring complete groups of nine at each step retained 23,917 coarse cells and 215,253 corresponding reference cells, covering 88.50% of the study polygon on the analysis grid. The pilot includes a map, the exact grid and mask rules, an offline sample and reproduction commands. [Pilot report](pilot/README.md) · [Numerical checks](pilot/checks.json)
@@ -114,4 +118,4 @@ The default run uses the saved metadata and rebuilds the boundary and both CSVs 
 python scripts/scene_inventory.py --refresh
 ```
 
-AI assistance was used to prepare the study design, write and run the inventory and review scripts, inspect scene previews, document selection decisions, implement the single-date temperature, predictor and land-cover pipelines, write and test the sharpening and validation code, and run and document the pilot comparisons, class reports and scale-transfer checks. The saved images, code, tests and notes allow the author to audit this work.
+AI assistance was used to prepare the study design, write and run the inventory and review scripts, inspect scene previews, document selection decisions, implement the temperature, predictor and land-cover pipelines, write and test the sharpening and validation code, and run and document the pilot comparisons and the February evaluation coverage audit. The saved images, code, tests and notes allow the author to audit this work.

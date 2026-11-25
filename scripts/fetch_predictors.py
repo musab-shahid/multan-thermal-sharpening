@@ -21,6 +21,10 @@ def main():
     grid = json.loads((ROOT / 'pilot/grid.json').read_text())
     scene = json.loads((ROOT / 'review/ee_checks' / (grid['date'] + '.json')).read_text())
     ee.Initialize(project=args.project)
+    download(grid, scene, args.output)
+
+
+def download(grid, scene, output):
     image = ee.Image(scene['sentinel_ee_id'])
     source = {name: image.select(name).projection() for name in (*BANDS, 'SCL')}
     projections = ee.Dictionary(source).getInfo()
@@ -70,14 +74,14 @@ def main():
             raise ValueError('Unexpected response shape or fields')
         strips.append(result)
         print(f'Fetched {row+rows} / {height} rows', flush=True)
-    args.output.parent.mkdir(exist_ok=True, parents=True)
-    with NamedTemporaryFile(dir=args.output.parent, suffix='.npz', delete=False) as tmp:
+    output.parent.mkdir(exist_ok=True, parents=True)
+    with NamedTemporaryFile(dir=output.parent, suffix='.npz', delete=False) as tmp:
         tmp_path = Path(tmp.name)
     try:
         np.savez_compressed(tmp_path, means=np.concatenate(strips), grid=json.dumps(grid),
                             sentinel=scene['sentinel_ee_id'], projections=json.dumps(projections),
                             window_origin=[wx, ny], **native)
-        tmp_path.replace(args.output)
+        tmp_path.replace(output)
     finally:
         tmp_path.unlink(missing_ok=True)
 
