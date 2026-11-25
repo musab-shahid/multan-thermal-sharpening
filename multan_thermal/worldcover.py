@@ -4,6 +4,8 @@ from pathlib import Path
 
 import numpy as np
 
+from .aggregation import grid_factor
+
 ROOT = Path(__file__).resolve().parents[1]
 GROUPS = {'built_up': (50,), 'vegetation': (10, 20, 30, 40, 90, 95, 100),
           'bare_sparse': (60,), 'water': (80,), 'other': (70,)}
@@ -34,10 +36,11 @@ def parent_fractions(fine):
     return fine.reshape(n, h//3, 3, w//3, 3).mean(axis=(2, 4), dtype=np.float64)
 
 
-def block_scores(labels, reference, predictions, mask):
+def block_scores(labels, reference, predictions, mask, *, factor=3):
     """Summarize one whole-parent-aligned block on one date, in the common mask."""
+    factor = grid_factor(factor)
     if (labels.shape != reference.shape or mask.shape != reference.shape or mask.dtype != bool
-            or any(size % 3 for size in mask.shape) or not np.isin(labels, range(len(LABELS))).all()):
+            or any(size % factor for size in mask.shape) or not np.isin(labels, range(len(LABELS))).all()):
         raise ValueError('Expected aligned class labels, reference and boolean child mask')
     if not np.isfinite(reference[mask]).all():
         raise ValueError('Missing reference on the expected scoring footprint')
@@ -48,7 +51,7 @@ def block_scores(labels, reference, predictions, mask):
     for i, label in enumerate((*LABELS, 'all')):
         use = mask if label == 'all' else mask & (labels == i)
         n = int(use.sum())
-        parents = use.reshape(use.shape[0]//3, 3, use.shape[1]//3, 3).any(axis=(1, 3))
+        parents = use.reshape(use.shape[0]//factor, factor, use.shape[1]//factor, factor).any(axis=(1, 3))
         truth = reference[use]
         var = float(np.var(truth)) if n else 0.
         for name, field in predictions.items():

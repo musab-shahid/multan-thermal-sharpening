@@ -1,11 +1,11 @@
-"""B0 and B1 for aligned 3:1 Landsat grids. Temperatures are in kelvin."""
+"""B0 and B1 for nested Landsat grids. Temperatures are in kelvin."""
 
 from dataclasses import dataclass
 
 import numpy as np
 from scipy.ndimage import distance_transform_edt
 
-from .aggregation import complete_mean
+from .aggregation import complete_mean, grid_factor
 
 
 def _temperature(values):
@@ -22,18 +22,17 @@ def _mask(mask, shape):
     return mask
 
 
-def _children(values):
-    return values.repeat(3, axis=0).repeat(3, axis=1)
+def _children(values, factor=3):
+    return values.repeat(factor, axis=0).repeat(factor, axis=1)
 
 
-def _cubic_axis(values, axis):
-    """Keys cubic convolution, a=-1/2, with replicated exterior edge samples."""
+def _cubic_axis(values, axis, factor):
+    """Keys cubic convolution at target cell centres with replicated exterior edges."""
     n = values.shape[axis]
-    # Child 3*i+1 is centred on parent i for coextensive PixelIsArea grids.
-    x = (np.arange(3*n) - 1) / 3
+    x = (np.arange(factor*n) - (factor-1)/2) / factor
     left = np.floor(x).astype(int)
     shape = list(values.shape)
-    shape[axis] *= 3
+    shape[axis] *= factor
     result = np.zeros(shape, dtype=np.float64)
     for offset in (-1, 0, 1, 2):
         index = left + offset
@@ -45,18 +44,19 @@ def _cubic_axis(values, axis):
     return result
 
 
-def bicubic(coarse_temperature, eligible_parents):
+def bicubic(coarse_temperature, eligible_parents, *, factor=3):
     """Interpolate observed coarse LST, returning only eligible parents' children."""
+    factor = grid_factor(factor)
     coarse = _temperature(coarse_temperature)
     eligible = _mask(eligible_parents, coarse.shape) & np.isfinite(coarse)
     if not eligible.any():
-        return np.full((3*coarse.shape[0], 3*coarse.shape[1]), np.nan)
+        return np.full((factor*coarse.shape[0], factor*coarse.shape[1]), np.nan)
     missing = ~np.isfinite(coarse)
     if missing.any():
         nearest = distance_transform_edt(missing, return_distances=False, return_indices=True)
         coarse = coarse[tuple(nearest)]
-    fine = _cubic_axis(_cubic_axis(coarse, axis=1), axis=0)
-    return np.where(_children(eligible), fine, np.nan)
+    fine = _cubic_axis(_cubic_axis(coarse, 1, factor), 0, factor)
+    return np.where(_children(eligible, factor), fine, np.nan)
 
 
 def vegetation_term(ndvi):
@@ -66,15 +66,16 @@ def vegetation_term(ndvi):
     return (1 - np.where(valid, ndvi, np.nan))**0.625
 
 
-def correct_parent_means(raw_fine, coarse_temperature, eligible_parents):
-    """Add one offset per full 3 by 3 group, keeping its within-parent contrasts."""
+def correct_parent_means(raw_fine, coarse_temperature, eligible_parents, *, factor=3):
+    """Add one offset per complete parent, preserving within-parent contrasts."""
+    factor = grid_factor(factor)
     coarse = _temperature(coarse_temperature)
     raw = _temperature(raw_fine)
-    if raw.shape != (3*coarse.shape[0], 3*coarse.shape[1]):
-        raise ValueError('Fine grid must contain three children per parent along each axis')
-    means, _ = complete_mean(raw)
+    if raw.shape != (factor*coarse.shape[0], factor*coarse.shape[1]):
+        raise ValueError('Fine grid dimensions must match the parent grid and scale factor')
+    means, _ = complete_mean(raw, factor=factor)
     offset = np.where(_mask(eligible_parents, coarse.shape), coarse - means, np.nan)
-    return raw + _children(offset)
+    return raw + _children(offset, factor)
 
 
 @dataclass(frozen=True)
@@ -82,9 +83,9 @@ class TsHARP:
     intercept: float
     slope: float
 
-    def predict(self, coarse_temperature, fine_ndvi, eligible_parents):
+    def predict(self, coarse_temperature, fine_ndvi, eligible_parents, *, factor=3):
         raw = self.intercept + self.slope * vegetation_term(fine_ndvi)
-        return correct_parent_means(raw, coarse_temperature, eligible_parents)
+        return correct_parent_means(raw, coarse_temperature, eligible_parents, factor=factor)
 
 
 def fit_tsharp(coarse_temperature, coarse_ndvi, train_mask):

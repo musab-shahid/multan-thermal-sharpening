@@ -1,25 +1,29 @@
-"""Paired 90 m diagnostics, keeping every test parent and all nine children."""
+"""Paired diagnostics on complete test parents and their children."""
 
 import numpy as np
 
+from .aggregation import grid_factor
 
-def child_groups(field, test):
-    """Return one row of nine children per test parent in raster order."""
+
+def child_groups(field, test, *, factor=3):
+    """Return one row of children per test parent in raster order."""
+    factor = grid_factor(factor)
     h, w = test.shape
-    if field.shape != (3*h, 3*w):
-        raise ValueError('Expected a fine grid with nine children per parent')
-    groups = field.reshape(h, 3, w, 3).transpose(0, 2, 1, 3)[test].reshape(-1, 9)
+    if field.shape != (factor*h, factor*w):
+        raise ValueError('Fine grid dimensions must match the parent grid and scale factor')
+    groups = field.reshape(h, factor, w, factor).transpose(0, 2, 1, 3)[test].reshape(-1, factor**2)
     if not groups.size or not np.isfinite(groups).all():
         raise ValueError('Missing children on the expected scoring footprint')
     return groups
 
 
-def score_block(coarse, reference, predictions, test):
+def score_block(coarse, reference, predictions, test, *, factor=3):
+    factor = grid_factor(factor)
     coarse_values = coarse[test]
     if not np.isfinite(coarse_values).all():
         raise ValueError('Missing coarse input on the scoring footprint')
-    expected = test.repeat(3, axis=0).repeat(3, axis=1)
-    truth = child_groups(reference, test)
+    expected = test.repeat(factor, axis=0).repeat(factor, axis=1)
+    truth = child_groups(reference, test, factor=factor)
     target_detail = truth - truth.mean(axis=1, keepdims=True)
     observed_sd = float(np.sqrt(np.mean(target_detail**2)))
     total_var = float(np.var(truth))
@@ -27,7 +31,7 @@ def score_block(coarse, reference, predictions, test):
     for method, field in [('Reference', reference), *predictions.items()]:
         if method != 'Reference' and not np.array_equal(np.isfinite(field), expected):
             raise ValueError(f'{method} output disagrees with the expected scoring footprint')
-        groups = child_groups(field, test)
+        groups = child_groups(field, test, factor=factor)
         means = groups.mean(axis=1)
         detail = groups - means[:, None]
         sd = float(np.sqrt(np.mean(detail**2)))

@@ -131,4 +131,6 @@ The WorldCover overlay is complete at 90 m and 270 m. Mixed cells accounted for 
 
 The 810 m grid is complete. Across 2,412 matched footprints, the pooled TsHARP temperature contrast over the same NDVI interval grew from 5.80 K at 270 m to 6.95 K at 810 m. [Matched fits by land cover and sensitivity to child labels](scale_check/README.md)
 
-The next pilot session will test how an 810 m fit transfers to 270 m and 90 m in the preselected April block. The second target gives a ninefold sharpening experiment with an observable temperature reference.
+The April block now has direct 810→270 m and 810→90 m tests. Bicubic had the lower RMSE at both targets. With 810 m input, TsHARP amplified within-parent variation at 90 m by a factor of 2.54 in standard deviation. [Scale-transfer report, error maps and sample](scale_transfer/README.md)
+
+The next session will prepare the 3 February 2022 Landsat / 4 February Sentinel-2 evaluation pair on the frozen grid and count the blocks that meet the training and testing support rules. This establishes the first evaluation date's usable footprint before scoring.
