@@ -125,4 +125,4 @@ Run `python -m multan_thermal.pilot_support` from the project directory to repro
 
 ## Next session
 
-Implement the random-forest downscaler with the shared parent-mean correction on synthetic rasters. Exercise the frozen support rule during training-only tuning, then verify the correction and fit isolation before using evaluation imagery.
+M1 has passed its synthetic tuning, isolation and aggregation checks. The next session will run B0, B1 and M1 on one supported block of the design-only April pilot. Verify identical scoring footprints, the parent-mean discrepancy and the predicted versus observed within-parent temperature spread before moving to the 32 evaluation dates. [M1 methods and checks](../README.md#random-forest-sharpening)

@@ -26,6 +26,21 @@ Both methods take the observed coarse temperature field and a boolean mask ident
 python -m pytest -q tests/test_baselines.py
 ```
 
+## Random-forest sharpening
+
+M1 fits the seven optical predictors to observed 270 m temperature separately for each date and supported outer fold. It fits 64 bootstrap trees and compares minimum leaf sizes of 10 and 3 parents using uncorrected 270 m RMSE on each qualifying inner block. Each block gets equal weight. All tuning takes place inside the buffered outer training area. The selected forest is refitted there, predicts from 90 m features, and adds the same parent-mean correction used by TsHARP. [Implementation](multan_thermal/forest.py) · [Tuning decisions](design/validation.md#random-forest-fitting-and-inner-selection)
+
+The callable entry point takes band-first arrays in the project predictor order, the shared eligibility mask on the full frozen grid and a geographic block ID. It exposes the inner scores for each candidate and raises `UnsupportedFold` when the fold fails a support minimum.
+
+```python
+from multan_thermal.forest import fit_forest_fold
+
+fitted = fit_forest_fold(coarse_temperature, predictors_270m, eligible_parents, block_id)
+predicted_90m = fitted.predict(coarse_temperature, predictors_90m)
+```
+
+On the synthetic test raster, 401 parents could train, 100 were held out and 100 fell in the buffer. Four inner blocks qualified. Changing the outer test and buffer temperatures and predictors left the tuning scores and fitted predictions identical. All 900 corrected child predictions reproduced their 100 parent means within `1e-12 K`. Raising one parent by 10 K shifted exactly its nine children. Separate tests cover incomplete children, missing coarse data, unsupported tuning, deterministic ties and the independent reconstruction of an inner fit. Run `python -m pytest -q tests/test_forest.py` from the project directory with NumPy, SciPy, scikit-learn and pytest. [Synthetic checks](tests/test_forest.py)
+
 ## Buffered spatial validation
 
 The splitter holds out one occupied geographic block per fold. It partitions the full parent grid into squares with a whole number of parents per side, starting at the study window's upper-left edge. A block's ID is its zero-based block row and column. All dates must use the same projected origin, extent, resolution and block width. Pass a full-grid eligibility mask for each date so a cloud gap cannot renumber the remaining blocks. A partial block on the southern or eastern edge keeps its clipped extent. [Splitter](multan_thermal/spatial.py)
@@ -91,4 +106,4 @@ The default run uses the saved metadata and rebuilds the boundary and both CSVs 
 python scripts/scene_inventory.py --refresh
 ```
 
-AI assistance was used to prepare the study design, write and run the inventory and review scripts, inspect scene previews, document selection decisions, implement the single-date temperature and predictor pipelines, and write and test the baselines, spatial splitter, variogram and nested training-support analysis. The saved images, code, tests and notes allow the author to audit this work.
+AI assistance was used to prepare the study design, write and run the inventory and review scripts, inspect scene previews, document selection decisions, implement the single-date temperature and predictor pipelines, and write and test the baselines, spatial splitter, variogram, nested training-support analysis and random-forest downscaler. The saved images, code, tests and notes allow the author to audit this work.

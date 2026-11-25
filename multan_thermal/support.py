@@ -15,23 +15,17 @@ class SupportRule:
     min_inner_folds: int = 3
 
 
-def audit_layout(eligible, side, buffer_m, parent_size_m, rule):
-    """Return outer/inner fold records and the supported outer-test parent mask."""
+def iter_checked_folds(eligible, side, buffer_m, parent_size_m, rule):
+    """Yield each buffered fold, its geographic support counts and failure reasons."""
     height, width = eligible.shape
     rows, cols = np.ogrid[:height, :width]
     ncols = (width + side - 1) // side
     ids = (rows // side)*ncols + cols // side
-    outer_rows, inner_rows = [], []
-    supported = np.zeros_like(eligible)
-    kwargs = dict(block_parents=side, buffer_m=buffer_m, parent_size_m=parent_size_m)
-
-    def counts(fold):
+    for fold in iter_block_folds(eligible, block_parents=side, buffer_m=buffer_m, parent_size_m=parent_size_m):
         by_block = np.bincount(ids[fold.train])
-        return dict(train_parents=int(by_block.sum()), occupied_train_blocks=int((by_block > 0).sum()),
-                    qualifying_train_blocks=int((by_block >= rule.min_parents_per_block).sum()),
-                    test_parents=int(fold.test.sum()))
-
-    def failures(record):
+        record = dict(train_parents=int(by_block.sum()), occupied_train_blocks=int((by_block > 0).sum()),
+                      qualifying_train_blocks=int((by_block >= rule.min_parents_per_block).sum()),
+                      test_parents=int(fold.test.sum()))
         reasons = []
         if record['test_parents'] < rule.min_parents_per_block:
             reasons.append('small_test_block')
@@ -39,16 +33,19 @@ def audit_layout(eligible, side, buffer_m, parent_size_m, rule):
             reasons.append('few_training_parents')
         if record['qualifying_train_blocks'] < rule.min_train_blocks:
             reasons.append('few_training_blocks')
-        return reasons
+        yield fold, record, reasons
 
-    for outer in iter_block_folds(eligible, **kwargs):
+
+def audit_layout(eligible, side, buffer_m, parent_size_m, rule):
+    """Return outer/inner fold records and the supported outer-test parent mask."""
+    args = (side, buffer_m, parent_size_m, rule)
+    outer_rows, inner_rows = [], []
+    supported = np.zeros_like(eligible)
+
+    for outer, info, reasons in iter_checked_folds(eligible, *args):
         key = dict(block_parents=side, outer_row=outer.block_id[0], outer_col=outer.block_id[1])
-        info = counts(outer)
-        reasons = failures(info)
         qualified = 0
-        for inner in iter_block_folds(outer.train, **kwargs):
-            inside = counts(inner)
-            failed = failures(inside)
+        for inner, inside, failed in iter_checked_folds(outer.train, *args):
             inner_rows.append(dict(**key, inner_row=inner.block_id[0], inner_col=inner.block_id[1],
                                    **inside, supported=not failed, reasons='|'.join(failed)))
             qualified += int(not failed)
