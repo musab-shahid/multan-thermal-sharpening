@@ -12,6 +12,8 @@ On 3 February 2022, bicubic had the lowest mean held-out block RMSE (0.700 K), f
 
 On 19 February 2022, bicubic again had the lowest mean block RMSE (0.747 K), followed by random forest (0.935 K) and TsHARP (1.022 K). The same 69 blocks supplied 224,001 reference cells. The forest had the lowest pooled RMSE over water, and TsHARP had the lowest over bare or sparsely vegetated land. Two of the 32 evaluation dates have been scored, both in winter. [19 February results and map](evaluation/2022-02-19/scores/README.md) · [Pre-scoring coverage audit](evaluation/2022-02-19/README.md)
 
+The first spring pair, Landsat 8 on 15 March and Sentinel-2B on 16 March 2022, has a frozen scoring area of 225,405 reference cells in 69 blocks. Of its 3,638 water-labelled cells, 872 also qualify on 19 February. The forthcoming comparison will use all eligible cells in the supported March blocks. [15 March coverage map and audit](evaluation/2022-03-15/README.md)
+
 ## Single-date aggregation pilot
 
 The 29 April 2024 pair has a verified 90 m Landsat reference and 270 m coarse input on the native Landsat grid. Requiring complete groups of nine at each step retained 23,917 coarse cells and 215,253 corresponding reference cells, covering 88.50% of the study polygon on the analysis grid. The pilot includes a map, the exact grid and mask rules, an offline sample and reproduction commands. [Pilot report](pilot/README.md) · [Numerical checks](pilot/checks.json)
