@@ -1,5 +1,7 @@
 # 19 February 2022 evaluation footprint
 
+The three methods have now been scored on the footprint recorded below. [Held-out results and map](scores/README.md)
+
 The same-day Landsat 9 and Sentinel-2A pair qualifies for scoring in **69 of 75 occupied blocks**. The three sharpening methods will share 24,889 eligible 270 m cells within these blocks and **224,001 Landsat reference cells** on the 90 m grid. The reference averages the delivered Landsat product to approximately its native thermal resolution. [Block decisions](outer_folds.csv) · [Frozen validation design](../../design/validation.md)
 
 ![Map of Multan showing a gap along the western river corridor, an omitted square around the study centre and broad coverage farther out.](coverage.png)
