@@ -6,9 +6,11 @@ The experiment will evaluate sharpening from 270 m to a 90 m grid against Landsa
 
 The scene review selected **32 primary Landsat–Sentinel-2 pairs** across 2022–2025. Two further pairs passed as reserves, three were held for uncertain atmospheric quality and three were excluded. The 29 April 2024 primary pair is now reserved for design. The reviewed 23 May 2024 Landsat / 24 May Sentinel-2 pair took its place, keeping two evaluation dates per year and season. Use `analysis_role=evaluation` in the analysis manifest for the 32 intended evaluation pairs. The review log preserves all 40 original screening decisions. [Analysis manifest](design/analysis_dates.csv) · [Review log](review/scene_review.csv)
 
-## First evaluation pair
+## Evaluation progress
 
 On 3 February 2022, bicubic had the lowest mean held-out block RMSE (0.700 K), followed by random forest (0.832 K) and TsHARP (0.845 K). All three scored the same 234,747 near-native-resolution reference cells in 69 blocks. The forest had the lowest pooled RMSE for water and bare or sparsely vegetated land. The frozen footprint covered 98.2% of eligible area overall and 58.7% within 5 km of the study centre. [Paired comparison and map](evaluation/2022-02-03/scores/README.md) · [Pre-scoring coverage audit](evaluation/2022-02-03/README.md)
+
+On 19 February 2022, the same 69 blocks qualified for scoring. They contain 224,001 reference cells, including 2,617 labelled as water in WorldCover, down from 6,215 on 3 February. This footprint was fixed before fitting the three methods. [19 February coverage map and audit](evaluation/2022-02-19/README.md)
 
 ## Single-date aggregation pilot
 

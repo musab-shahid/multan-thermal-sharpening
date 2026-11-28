@@ -1,0 +1,287 @@
+{
+  "pair": {
+    "landsat_date": "2022-02-19",
+    "sentinel_date": "2022-02-19",
+    "season": "DJF",
+    "selection": "primary",
+    "analysis_role": "evaluation",
+    "landsat_ee_id": "LANDSAT/LC09/C02/T1_L2/LC09_150039_20220219",
+    "sentinel_ee_id": "COPERNICUS/S2_SR_HARMONIZED/20220219T054901_20220219T054914_T42RYU"
+  },
+  "geometry": {
+    "design_date": "2024-04-29",
+    "analysis_grid": {
+      "crs": "EPSG:32643",
+      "upper_left_edge_easting_m": 135375,
+      "upper_left_edge_northing_m": 3366885,
+      "parent_size_m": 270,
+      "height_parents": 189,
+      "width_parents": 186
+    },
+    "block_parents": 21,
+    "block_width_m": 5670,
+    "buffer_m": 22140,
+    "buffer_definition": "Minimum Euclidean distance between training parent edge and full held-out block edge",
+    "inner_geometry": "Same width, origin and buffer, restricted to outer training parents",
+    "support_rule": {
+      "min_train_parents": 100,
+      "min_train_blocks": 2,
+      "min_parents_per_block": 10,
+      "min_inner_folds": 3
+    }
+  },
+  "thermal": {
+    "date": "2022-02-19",
+    "landsat": "LANDSAT/LC09/C02/T1_L2/LC09_150039_20220219",
+    "sentinel": "COPERNICUS/S2_SR_HARMONIZED/20220219T054901_20220219T054914_T42RYU",
+    "grid_30m_aoi_cells": 2189053,
+    "landsat_valid_in_aoi": 2150980,
+    "sentinel_valid_in_aoi": 2189053,
+    "joint_valid_30m": 2150980,
+    "positive_dn_below_293_in_aoi": 0,
+    "source_projection": {
+      "type": "Projection",
+      "crs": "EPSG:32643",
+      "transform": [
+        30,
+        0,
+        103785,
+        0,
+        -30,
+        3474615
+      ]
+    },
+    "90m": {
+      "rows": 567,
+      "columns": 558,
+      "full_cells": 236531,
+      "max_abs_difference_from_direct_30m_mean_K": 1.5257812492563971e-05
+    },
+    "270m": {
+      "rows": 189,
+      "columns": 186,
+      "full_cells": 25353,
+      "max_abs_difference_from_direct_30m_mean_K": 1.525855907402729e-05
+    },
+    "paired_90m_cells": 228177,
+    "valid_90m_without_complete_parent": 8354,
+    "paired_fraction_of_aoi_30m_cells": 0.9381193602895864
+  },
+  "optical": {
+    "date": "2022-02-19",
+    "sentinel": "COPERNICUS/S2_SR_HARMONIZED/20220219T054901_20220219T054914_T42RYU",
+    "source_projections": {
+      "B11": {
+        "type": "Projection",
+        "crs": "EPSG:32642",
+        "transform": [
+          20,
+          0,
+          699960,
+          0,
+          -20,
+          3400020
+        ]
+      },
+      "B2": {
+        "type": "Projection",
+        "crs": "EPSG:32642",
+        "transform": [
+          10,
+          0,
+          699960,
+          0,
+          -10,
+          3400020
+        ]
+      },
+      "B3": {
+        "type": "Projection",
+        "crs": "EPSG:32642",
+        "transform": [
+          10,
+          0,
+          699960,
+          0,
+          -10,
+          3400020
+        ]
+      },
+      "B4": {
+        "type": "Projection",
+        "crs": "EPSG:32642",
+        "transform": [
+          10,
+          0,
+          699960,
+          0,
+          -10,
+          3400020
+        ]
+      },
+      "B8": {
+        "type": "Projection",
+        "crs": "EPSG:32642",
+        "transform": [
+          10,
+          0,
+          699960,
+          0,
+          -10,
+          3400020
+        ]
+      },
+      "SCL": {
+        "type": "Projection",
+        "crs": "EPSG:32642",
+        "transform": [
+          20,
+          0,
+          699960,
+          0,
+          -20,
+          3400020
+        ]
+      }
+    },
+    "band_order": [
+      "red",
+      "nir",
+      "swir1",
+      "NDVI",
+      "NDBI",
+      "MNDWI",
+      "BSI"
+    ],
+    "native_overlap_check": {
+      "row_90m": 283,
+      "column_90m": 279,
+      "bands": {
+        "B2": {
+          "source_pixels": 100,
+          "native_overlap_mean": 0.04096103065772509,
+          "earth_engine_mean": 0.040961029052734375,
+          "absolute_difference": 1.6049907167192679e-09
+        },
+        "B3": {
+          "source_pixels": 100,
+          "native_overlap_mean": 0.08217140418333664,
+          "earth_engine_mean": 0.08217140502929687,
+          "absolute_difference": 8.459602324206728e-10
+        },
+        "B4": {
+          "source_pixels": 100,
+          "native_overlap_mean": 0.060492785769065,
+          "earth_engine_mean": 0.060492785644531255,
+          "absolute_difference": 1.2453374442777942e-10
+        },
+        "B8": {
+          "source_pixels": 100,
+          "native_overlap_mean": 0.3912234654070387,
+          "earth_engine_mean": 0.39122348632812504,
+          "absolute_difference": 2.092108636331247e-08
+        },
+        "B11": {
+          "source_pixels": 25,
+          "native_overlap_mean": 0.2079236887001136,
+          "earth_engine_mean": 0.207923681640625,
+          "absolute_difference": 7.059488604799213e-09
+        }
+      }
+    },
+    "90m": {
+      "thermal_cells": 236531,
+      "all_predictors": 236531,
+      "min_max": {
+        "red": [
+          0.012048251342773438,
+          0.46662153320312505
+        ],
+        "nir": [
+          0.016777461242675783,
+          0.606762353515625
+        ],
+        "swir1": [
+          0.014760882568359376,
+          0.58685029296875
+        ],
+        "NDVI": [
+          -0.58047634733953,
+          0.9463558470321385
+        ],
+        "NDBI": [
+          -0.738219079755326,
+          0.345076589375688
+        ],
+        "MNDWI": [
+          -0.6517087997002509,
+          0.7331267055645608
+        ],
+        "BSI": [
+          -0.5239064521495043,
+          0.3098828606174243
+        ]
+      }
+    },
+    "270m": {
+      "thermal_cells": 25353,
+      "all_predictors": 25353,
+      "min_max": {
+        "red": [
+          0.020656382073296443,
+          0.33989649793836807
+        ],
+        "nir": [
+          0.04734382680257162,
+          0.4983523057725695
+        ],
+        "swir1": [
+          0.0419023905436198,
+          0.4548874376085069
+        ],
+        "NDVI": [
+          -0.18725264092045807,
+          0.913406730065856
+        ],
+        "NDBI": [
+          -0.5373150587097794,
+          0.21017409470068757
+        ],
+        "MNDWI": [
+          -0.5762500994268613,
+          0.36047736229748006
+        ],
+        "BSI": [
+          -0.4914465901136918,
+          0.23888108978194905
+        ]
+      }
+    },
+    "lost_90m_to_optical_mask": 0,
+    "lost_90m_to_undefined_indices": 0,
+    "paired_90m_cells": 228177,
+    "thermal_only_paired_90m_cells": 228177
+  },
+  "support": {
+    "occupied_outer_blocks": 75,
+    "supported_outer_blocks": 69,
+    "eligible_parents": 25353,
+    "supported_parents": 24889,
+    "omitted_parents": 464,
+    "supported_90m_cells": 224001,
+    "inner_splits_examined": 3225,
+    "worldcover_sha256": "8a21188e28953339fa1f18e5874e48591c4d43089ad816cadecc76e62ceb8198"
+  },
+  "cache_sha256": {
+    "inputs.npz": "c9168e67153a0ff43872e2b95f75606b599a54e23cf7990be17afd628b880b88",
+    "optical.npz": "ac18ab2d7fa414b5fa0c87575cd815f10f06c742f4a3608f4ef7c0edaf50030f"
+  },
+  "raster_sha256": {
+    "coarse_270m_K.tif": "8a5300613abab6900fac78e7474f31bba2f8f7b5ac42d7e7ecb62fab5f0d0d33",
+    "predictors_270m.tif": "5f7590ef9336c6928dc8911b752abd4cde9143dc01d8c3257d9414ed9acfc307",
+    "predictors_90m.tif": "bdaa2ef9cbc7f7553796c41ebe07c78b5a833210b29e1d3a9d000c4609550fc7",
+    "reference_90m_K.tif": "3aec18f64df5e04c78c8489d15b4fa44955faab7fbbfc5db74a473eea286e241",
+    "valid_children_270m.tif": "53b31a2e82741e279a4f46cb8bc5f97f80f1d9f86477de36b979d0b81e0f34af",
+    "valid_children_90m.tif": "80c00210c96f5176dc25aa852c5a23ac23f38720bcb2c5e4d5a8441ae888980a"
+  }
+}
