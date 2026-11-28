@@ -1,5 +1,7 @@
 # February 2022 evaluation footprint
 
+The completed comparison covers the footprint recorded below. [February held-out scores and map](scores/README.md)
+
 The 3 February Landsat 9 and 4 February Sentinel-2B pair has **69 supported test blocks out of 75 occupied blocks**. They contain 26,083 complete 270 m parents and **234,747 paired 90 m reference cells**. The frozen validation design retains 98.2% of the eligible area overall and 58.7% within 5 km of the study centre. This audit fixes the footprint before fitting the sharpening methods. [Outer block decisions](outer_folds.csv) · [Nested training and tuning counts](inner_folds.csv)
 
 ![Coverage of the February evaluation date, showing the omitted block around central Multan and the supported area farther out.](coverage.png)

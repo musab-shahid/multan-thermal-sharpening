@@ -139,3 +139,20 @@ def test_exact_tie_and_input_checks(scene):
         fit_forest_fold(t, x[1:], eligible, (0, 0))
     with pytest.raises(ValueError, match='frozen parent grid'):
         fit_forest_fold(t[:-1], x, eligible, (0, 0))
+
+
+def test_shared_inner_fit_matches_both_independently_buffered_directions(scene):
+    from multan_thermal.spatial import iter_block_folds
+    from multan_thermal.tune_evaluation import fit_pair
+
+    t, x, _, eligible = scene
+    folds = {f.block_id: f for f in iter_block_folds(eligible, block_parents=21, buffer_m=22140)}
+    a, b = (0, 0), (5, 5)
+    scores = fit_pair((a, b), [(a, b), (b, a)], folds, t, x)
+    assert len(scores) == 2*len(LEAF_SIZES)
+    for outer, inner in [(a, b), (b, a)]:
+        direct = fit_forest_fold(t, x, eligible, outer)
+        for r, c, ir, ic, leaf, value in scores:
+            if (r, c) == outer:
+                assert (ir, ic) == inner
+                assert value == direct.inner_rmse_K[leaf][inner]

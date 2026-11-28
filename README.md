@@ -8,7 +8,7 @@ The scene review selected **32 primary Landsat–Sentinel-2 pairs** across 2022�
 
 ## First evaluation pair
 
-The first evaluation pair, Landsat on 3 February 2022 and Sentinel-2 on 4 February, is ready for scoring on 69 of 75 occupied blocks. The supported blocks cover 98.2% of eligible area overall and 58.7% within 5 km of the study centre. This February footprint was recorded before scoring. [Evaluation inputs, coverage map and exclusions](evaluation/2022-02-03/README.md)
+On 3 February 2022, bicubic had the lowest mean held-out block RMSE (0.700 K), followed by random forest (0.832 K) and TsHARP (0.845 K). All three scored the same 234,747 near-native-resolution reference cells in 69 blocks. The forest had the lowest pooled RMSE for water and bare or sparsely vegetated land. The frozen footprint covered 98.2% of eligible area overall and 58.7% within 5 km of the study centre. [Paired comparison and map](evaluation/2022-02-03/scores/README.md) · [Pre-scoring coverage audit](evaluation/2022-02-03/README.md)
 
 ## Single-date aggregation pilot
 
@@ -118,4 +118,4 @@ The default run uses the saved metadata and rebuilds the boundary and both CSVs 
 python scripts/scene_inventory.py --refresh
 ```
 
-AI assistance was used to prepare the study design, write and run the inventory and review scripts, inspect scene previews, document selection decisions, implement the temperature, predictor and land-cover pipelines, write and test the sharpening and validation code, and run and document the pilot comparisons and the February evaluation coverage audit. The saved images, code, tests and notes allow the author to audit this work.
+AI assistance was used to prepare the study design, write and run the inventory and review scripts, inspect scene previews, document selection decisions, implement the temperature, predictor and land-cover pipelines, write and test the sharpening and validation code, and run, verify and document the pilot and February evaluation results. The saved images, code, tests and notes allow the author to audit this work.

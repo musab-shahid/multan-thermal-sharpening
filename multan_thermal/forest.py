@@ -95,6 +95,11 @@ def fit_forest_fold(coarse_temperature, coarse_features, eligible_parents, block
             forest = _forest(leaf).fit(x_train, y_train)
             errors = forest.predict(x_test) - y_test
             scores[leaf][fold.block_id] = float(np.sqrt(np.mean(errors**2)))
+    return refit_forest_fold(coarse, cube, outer, scores)
+
+
+def refit_forest_fold(coarse, cube, outer, scores):
+    """Select by equal inner-block mean RMSE, then fit exactly the outer training parents."""
     best = min(LEAF_SIZES, key=lambda leaf: np.mean(list(scores[leaf].values())))
     final = _forest(best).fit(cube[:, outer.train].T, coarse[outer.train])
     return FittedForestFold(outer, final, scores)
