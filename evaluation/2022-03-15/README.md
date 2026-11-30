@@ -1,5 +1,7 @@
 # 15 March 2022 evaluation footprint
 
+All three methods have been scored on the footprint recorded below. [Held-out temperature errors and map](scores/README.md)
+
 The first spring pair supplies **225,405 Landsat reference cells in 69 of 74 occupied blocks** for the comparison of bicubic, TsHARP and random forest. The 90 m reference approximates native thermal resolution. The footprint was recorded before fitting the methods to this date. [Outer block decisions](outer_folds.csv) · [Frozen validation rules](../../design/validation.md)
 
 ![March scoring footprint around Multan. The central block is omitted, and gaps in the inputs are visible in the western corridor and parts of the north.](coverage.png)

@@ -10,9 +10,9 @@ The scene review selected **32 primary Landsat–Sentinel-2 pairs** across 2022�
 
 On 3 February 2022, bicubic had the lowest mean held-out block RMSE (0.700 K), followed by random forest (0.832 K) and TsHARP (0.845 K). All three scored the same 234,747 near-native-resolution reference cells in 69 blocks. The forest had the lowest pooled RMSE for water and bare or sparsely vegetated land. The frozen footprint covered 98.2% of eligible area overall and 58.7% within 5 km of the study centre. [Paired comparison and map](evaluation/2022-02-03/scores/README.md) · [Pre-scoring coverage audit](evaluation/2022-02-03/README.md)
 
-On 19 February 2022, bicubic again had the lowest mean block RMSE (0.747 K), followed by random forest (0.935 K) and TsHARP (1.022 K). The same 69 blocks supplied 224,001 reference cells. The forest had the lowest pooled RMSE over water, and TsHARP had the lowest over bare or sparsely vegetated land. Two of the 32 evaluation dates have been scored, both in winter. [19 February results and map](evaluation/2022-02-19/scores/README.md) · [Pre-scoring coverage audit](evaluation/2022-02-19/README.md)
+On 19 February 2022, bicubic again had the lowest mean block RMSE (0.747 K), followed by random forest (0.935 K) and TsHARP (1.022 K). The same 69 blocks supplied 224,001 reference cells. The forest had the lowest pooled RMSE over water, and TsHARP had the lowest over bare or sparsely vegetated land. [19 February results and map](evaluation/2022-02-19/scores/README.md) · [Pre-scoring coverage audit](evaluation/2022-02-19/README.md)
 
-The first spring pair, Landsat 8 on 15 March and Sentinel-2B on 16 March 2022, has a frozen scoring area of 225,405 reference cells in 69 blocks. Of its 3,638 water-labelled cells, 872 also qualify on 19 February. The forthcoming comparison will use all eligible cells in the supported March blocks. [15 March coverage map and audit](evaluation/2022-03-15/README.md)
+On 15 March 2022, the first spring date, bicubic had the lowest mean block RMSE (0.931 K), followed by random forest (1.068 K) and TsHARP (1.220 K). All three scored the same 225,405 reference cells in 69 blocks. The forest had the lowest pooled RMSE over water and bare or sparse land. Three of the 32 intended dates have now been scored. [15 March results and map](evaluation/2022-03-15/scores/README.md) · [Pre-scoring coverage audit](evaluation/2022-03-15/README.md)
 
 ## Single-date aggregation pilot
 
@@ -122,4 +122,4 @@ The default run uses the saved metadata and rebuilds the boundary and both CSVs 
 python scripts/scene_inventory.py --refresh
 ```
 
-AI assistance was used to prepare the study design, write and run the inventory and review scripts, inspect scene previews, document selection decisions, implement the temperature, predictor and land-cover pipelines, write and test the sharpening and validation code, and run, verify and document the pilot and February evaluation results. The saved images, code, tests and notes allow the author to audit this work.
+AI assistance was used to prepare the study design, write and run the inventory and review scripts, inspect scene previews, document selection decisions, implement the temperature, predictor and land-cover pipelines, write and test the sharpening and validation code, and run, verify and document the pilot and evaluation results. The saved images, code, tests and notes allow the author to audit this work.
