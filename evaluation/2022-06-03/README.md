@@ -2,6 +2,8 @@
 
 **230,796 Landsat reference cells in 69 of 75 occupied blocks qualify for the first summer evaluation.** The footprint fixes where bicubic, TsHARP and random forest will be scored before their June fits. The 90 m reference aggregates the delivered Landsat surface temperature product to approximately its native thermal resolution. [Scoring masks](support_masks.npz) · [Registered validation rules](../../design/validation.md)
 
+All three methods have since been scored on this footprint. [June errors, block map and matched May–June water comparison](scores/README.md)
+
 ![June scoring area in Multan. The central block is omitted, and the largest gaps in the inputs are in the northwest.](coverage.png)
 
 ## Coverage across Multan
