@@ -18,6 +18,8 @@ On 10 May 2022, bicubic had the lowest mean block RMSE (1.089 K), followed by ra
 
 On 3 June 2022, the first summer date, bicubic had the lowest mean block RMSE (1.502 K), followed by random forest (1.768 K) and TsHARP (2.051 K) across 230,796 reference cells in 69 blocks. On the 4,175 water-labelled locations shared with May, the forest had the lowest pooled RMSE on both dates (1.690 K in May and 2.347 K in June). Five of the 32 intended dates have been scored, two in winter, two in spring and one in summer. [3 June results and map](evaluation/2022-06-03/scores/README.md) · [Pre-scoring coverage audit](evaluation/2022-06-03/README.md)
 
+The 11 June 2022 Landsat 9 and 9 June Sentinel-2A pair is ready for scoring on 235,458 reference cells in 69 blocks. The footprint covers 96.8% of the study area and retains 58.9% of eligible area within 5 km of the centre. The two June dates share 4,187 water-labelled cells in 34 blocks. [11 June coverage map and audit](evaluation/2022-06-11/README.md)
+
 ## Single-date aggregation pilot
 
 The 29 April 2024 pair has a verified 90 m Landsat reference and 270 m coarse input on the native Landsat grid. Requiring complete groups of nine at each step retained 23,917 coarse cells and 215,253 corresponding reference cells, covering 88.50% of the study polygon on the analysis grid. The pilot includes a map, the exact grid and mask rules, an offline sample and reproduction commands. [Pilot report](pilot/README.md) · [Numerical checks](pilot/checks.json)
