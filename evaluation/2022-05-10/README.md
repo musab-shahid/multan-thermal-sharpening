@@ -1,5 +1,7 @@
 # 10 May 2022 evaluation footprint
 
+The three methods have been scored on the footprint recorded below. [Held-out results and paired error map](scores/README.md)
+
 **233,217 Landsat reference cells in 69 of 75 occupied blocks qualify for scoring.** This fixes the area on which bicubic, TsHARP and random forest will be compared for the second spring date. The 90 m reference aggregates the delivered Landsat temperature product to approximately native thermal resolution. [Eligible and supported cells](support_masks.npz) · [Frozen validation rules](../../design/validation.md)
 
 ![Map of the May scoring area in Multan. Most of the study circle qualifies. The square around the centre is omitted and small gaps are scattered across the circle.](coverage.png)

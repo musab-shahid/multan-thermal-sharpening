@@ -12,9 +12,9 @@ On 3 February 2022, bicubic had the lowest mean held-out block RMSE (0.700 K), f
 
 On 19 February 2022, bicubic again had the lowest mean block RMSE (0.747 K), followed by random forest (0.935 K) and TsHARP (1.022 K). The same 69 blocks supplied 224,001 reference cells. The forest had the lowest pooled RMSE over water, and TsHARP had the lowest over bare or sparsely vegetated land. [19 February results and map](evaluation/2022-02-19/scores/README.md) · [Pre-scoring coverage audit](evaluation/2022-02-19/README.md)
 
-On 15 March 2022, the first spring date, bicubic had the lowest mean block RMSE (0.931 K), followed by random forest (1.068 K) and TsHARP (1.220 K). All three scored the same 225,405 reference cells in 69 blocks. The forest had the lowest pooled RMSE over water and bare or sparse land. Three of the 32 intended dates have now been scored. [15 March results and map](evaluation/2022-03-15/scores/README.md) · [Pre-scoring coverage audit](evaluation/2022-03-15/README.md)
+On 15 March 2022, the first spring date, bicubic had the lowest mean block RMSE (0.931 K), followed by random forest (1.068 K) and TsHARP (1.220 K). All three scored the same 225,405 reference cells in 69 blocks. The forest had the lowest pooled RMSE over water and bare or sparse land. [15 March results and map](evaluation/2022-03-15/scores/README.md) · [Pre-scoring coverage audit](evaluation/2022-03-15/README.md)
 
-The 10 May 2022 pair is ready for scoring on 233,217 reference cells across 69 held-out blocks. March and May share 222,687 locations, including 3,625 permanent-water cells. May adds 3,170 water-labelled locations outside the March scoring area. [10 May coverage map and audit](evaluation/2022-05-10/README.md)
+On 10 May 2022, bicubic had the lowest mean block RMSE (1.089 K), followed by random forest (1.253 K) and TsHARP (1.395 K) across 233,217 reference cells in 69 blocks. The forest had the lowest pooled RMSE over water and bare or sparse land. It also had the lowest water RMSE on both spring dates when compared at the same 3,625 locations. Four of the 32 intended dates have been scored, two in winter and two in spring. [10 May results and map](evaluation/2022-05-10/scores/README.md) · [Pre-scoring coverage audit](evaluation/2022-05-10/README.md)
 
 ## Single-date aggregation pilot
 
