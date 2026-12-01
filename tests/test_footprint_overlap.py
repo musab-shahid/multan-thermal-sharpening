@@ -14,3 +14,10 @@ def test_only_common_cells_contribute_to_shared_block_and_class_counts():
     assert counts['first', 'all'] == counts['second', 'all'] == (18, 2)
     assert counts['shared', 'all'] == counts['shared', 'water'] == (9, 1)
     assert counts['shared', 'vegetation'] == (0, 0)
+    assert ('any_date', 'all') not in counts
+
+    union = {group: (cells, blocks) for date, group, cells, blocks in
+             overlap_counts(masks, labels, block_parents=2, include_union=True) if date == 'any_date'}
+    assert union['all'] == (27, 2)
+    assert union['water'] == (9, 1)
+    assert union['vegetation'] == (18, 1)

@@ -12,18 +12,21 @@ from multan_thermal.pilot_range import read_pilot_grid
 from multan_thermal.worldcover import FRACTIONS, LABELS, classify
 
 
-def overlap_counts(masks, labels, block_parents):
+def overlap_counts(masks, labels, block_parents, *, include_union=False):
     height, width = labels.shape
     expected_shape = (height // 3, width // 3)
     if height % 3 or width % 3 or any(
             m.dtype != bool or m.shape != expected_shape for m in masks.values()):
         raise ValueError('Expected one boolean 270 m mask per date on the common 90 m label grid')
     # Intersect parent locations before counting blocks. Two dates can occupy disjoint cells in one block.
-    shared = np.logical_and.reduce(list(masks.values()))
+    footprints = dict(masks)
+    footprints['shared'] = np.logical_and.reduce(list(masks.values()))
+    if include_union:
+        footprints['any_date'] = np.logical_or.reduce(list(masks.values()))
     side = 3 * block_parents
     y, x = np.ogrid[:height, :width]
     block_ids = (y // side) * ((width + side - 1) // side) + x // side
-    for name, parents in {**masks, 'shared': shared}.items():
+    for name, parents in footprints.items():
         children = parents.repeat(3, axis=0).repeat(3, axis=1)
         for i, group in enumerate((*LABELS, 'all')):
             selected = children if group == 'all' else children & (labels == i)
@@ -32,8 +35,11 @@ def overlap_counts(masks, labels, block_parents):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--include-union', action='store_true',
+                        help='Also count each location that qualifies on at least one supplied date.')
     parser.add_argument('dates', nargs='+', metavar='YYYY-MM-DD')
-    dates = parser.parse_args().dates
+    args = parser.parse_args()
+    dates = args.dates
     if len(dates) < 2 or len(dates) != len(set(dates)):
         parser.error('Supply at least two distinct evaluation dates')
     masks = {}
@@ -46,7 +52,8 @@ def main():
     geometry = json.loads((ROOT / 'design/spatial_geometry.json').read_text())
     writer = csv.writer(sys.stdout, lineterminator='\n')
     writer.writerow(('footprint', 'group', 'reference_cells_90m', 'geographic_blocks'))
-    writer.writerows(overlap_counts(masks, classify(cover), geometry['block_parents']))
+    writer.writerows(overlap_counts(masks, classify(cover), geometry['block_parents'],
+                                    include_union=args.include_union))
 
 
 if __name__ == '__main__':
