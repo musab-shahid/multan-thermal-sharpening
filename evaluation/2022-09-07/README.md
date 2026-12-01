@@ -2,6 +2,8 @@
 
 **219,645 Landsat reference cells in 69 of 74 occupied blocks qualify for the first autumn evaluation.** This fixes where bicubic, TsHARP and random forest will be scored before fitting. All three will sharpen temperatures from 270 m to a 90 m grid, near the native Landsat thermal resolution. [Scoring masks](support_masks.npz) · [Validation design](../../design/validation.md)
 
+All three methods have since been scored on this footprint. [September errors, block map and matched June water comparison](scores/README.md)
+
 ![September scoring area around Multan. A band of missing inputs follows the western river corridor, and the central square is omitted by the training buffer.](coverage.png)
 
 ## Coverage across Multan
