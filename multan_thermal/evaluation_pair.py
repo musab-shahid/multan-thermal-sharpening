@@ -7,6 +7,13 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 
 
+def check_archive(archive, date, grid, cell_size):
+    expected = (date, grid['crs'], grid['west'], grid['north'], cell_size)
+    actual = tuple(archive[key].item() for key in ('landsat_date', 'crs', 'west', 'north', 'cell_m'))
+    if actual != expected:
+        raise ValueError(f'Archive does not match the registered {cell_size} m grid for {date}')
+
+
 def evaluation_pair(date):
     with (ROOT/'design/analysis_dates.csv').open(newline='') as handle:
         rows = [r for r in csv.DictReader(handle) if r['landsat_date'] == date]

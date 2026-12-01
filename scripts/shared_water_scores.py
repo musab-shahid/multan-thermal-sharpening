@@ -6,17 +6,10 @@ import sys
 
 import numpy as np
 
-from multan_thermal.evaluation_pair import ROOT, evaluation_pair
+from multan_thermal.evaluation_pair import ROOT, check_archive, evaluation_pair
 from multan_thermal.pilot_range import read_pilot_grid
 from multan_thermal.score_evaluation import METHODS
 from multan_thermal.worldcover import FRACTIONS, LABELS, classify
-
-
-def check_archive(archive, date, grid, cell_size):
-    expected = (date, grid['crs'], grid['west'], grid['north'], cell_size)
-    actual = tuple(archive[key].item() for key in ('landsat_date', 'crs', 'west', 'north', 'cell_m'))
-    if actual != expected:
-        raise ValueError(f'Archive does not match the registered {cell_size} m grid for {date}')
 
 
 def shared_water_scores(dates):
