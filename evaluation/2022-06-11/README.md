@@ -2,6 +2,8 @@
 
 **235,458 Landsat reference cells across 69 held-out blocks qualify for the second summer evaluation.** Bicubic, TsHARP and random forest will use the same cells to evaluate sharpening from 270 m to a 90 m grid, close to the native Landsat thermal resolution. This footprint was fixed before fitting the three methods. [Scoring masks](support_masks.npz) · [Validation design](../../design/validation.md)
 
+All three methods have since been scored on this footprint. [11 June results, block map and comparison of shared water locations](scores/README.md)
+
 ![Multan scoring area on 11 June. Most of the study circle qualifies. The central square and a few small boundary areas are omitted.](coverage.png)
 
 ## Coverage across Multan

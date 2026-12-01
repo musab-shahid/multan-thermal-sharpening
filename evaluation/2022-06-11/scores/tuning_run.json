@@ -1,0 +1,8 @@
+{
+  "date": "2022-06-11",
+  "run": "66ebd92e480eb8b8e545831d34d16166c6bd36333123490700f26814853b48d9",
+  "unique_train_pairs": 1366,
+  "directional_splits": 2645,
+  "tuning_sha256": "a36c4c3593bab676aff382f61661e765c16720f0948f8d1ee9ec019b3571cabb",
+  "sklearn_version": "1.5.1"
+}
