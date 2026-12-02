@@ -1,0 +1,153 @@
+{
+  "date_count": 8,
+  "distinct_blocks": 69,
+  "blocks_on_every_date": 69,
+  "observed_date_block_pairs": 552,
+  "bootstrap": {
+    "seed": 42,
+    "generator": "PCG64",
+    "attempted": 50000,
+    "used": 50000,
+    "omitted": 0,
+    "percentile_method": "linear",
+    "practical_margin_K": 0.1
+  },
+  "comparisons": {
+    "bicubic_minus_forest_K": {
+      "mean_K": -0.22991104149955674,
+      "percentile_95_K": [
+        -0.2977160001735429,
+        -0.1658516018232786
+      ],
+      "lower_rmse": "comparator",
+      "practical_decision": "comparator_gain_exceeds_margin"
+    },
+    "tsharp_minus_forest_K": {
+      "mean_K": 0.16865092073037347,
+      "percentile_95_K": [
+        0.05985810339353058,
+        0.28694194746018165
+      ],
+      "lower_rmse": "forest",
+      "practical_decision": "interval_reaches_practical_threshold"
+    }
+  },
+  "daily": {
+    "2022-02-03": {
+      "supported_blocks": 69,
+      "bicubic_minus_forest_K": -0.1317962551473828,
+      "tsharp_minus_forest_K": 0.013119819542802716
+    },
+    "2022-02-19": {
+      "supported_blocks": 69,
+      "bicubic_minus_forest_K": -0.18774844410381814,
+      "tsharp_minus_forest_K": 0.08690396469738496
+    },
+    "2022-03-15": {
+      "supported_blocks": 69,
+      "bicubic_minus_forest_K": -0.13702584408623258,
+      "tsharp_minus_forest_K": 0.1513753470585861
+    },
+    "2022-05-10": {
+      "supported_blocks": 69,
+      "bicubic_minus_forest_K": -0.16462545832006845,
+      "tsharp_minus_forest_K": 0.14175671641056214
+    },
+    "2022-06-03": {
+      "supported_blocks": 69,
+      "bicubic_minus_forest_K": -0.2666941324068807,
+      "tsharp_minus_forest_K": 0.2827173598105626
+    },
+    "2022-06-11": {
+      "supported_blocks": 69,
+      "bicubic_minus_forest_K": -0.2955015105039623,
+      "tsharp_minus_forest_K": 0.36687237761241476
+    },
+    "2022-09-07": {
+      "supported_blocks": 69,
+      "bicubic_minus_forest_K": -0.3298535199813738,
+      "tsharp_minus_forest_K": 0.002570691797149086
+    },
+    "2022-10-17": {
+      "supported_blocks": 69,
+      "bicubic_minus_forest_K": -0.32604316744673517,
+      "tsharp_minus_forest_K": 0.3038910889135254
+    }
+  },
+  "mean_daily_area_by_zone": {
+    "under_5_km": {
+      "eligible_km2": 77.8480875,
+      "scored_km2": 45.79942500000001,
+      "omitted_km2": 32.048662500000006,
+      "retained_fraction": 0.5883179211049983
+    },
+    "5_to_under_15_km": {
+      "eligible_km2": 618.1008750000001,
+      "scored_km2": 618.1008750000001,
+      "omitted_km2": 0.0,
+      "retained_fraction": 1.0
+    },
+    "15_km_and_beyond": {
+      "eligible_km2": 1181.0802375,
+      "scored_km2": 1179.3762000000002,
+      "omitted_km2": 1.7040375,
+      "retained_fraction": 0.9985572212235073
+    },
+    "all": {
+      "eligible_km2": 1877.0292000000002,
+      "scored_km2": 1843.2765000000002,
+      "omitted_km2": 33.752700000000004,
+      "retained_fraction": 0.9820180208171508
+    }
+  },
+  "mean_daily_area_by_land_cover": {
+    "built_up": {
+      "eligible_km2": 152.6688,
+      "scored_km2": 132.4674,
+      "omitted_km2": 20.2014,
+      "retained_fraction": 0.8676782682512733
+    },
+    "vegetation": {
+      "eligible_km2": 1305.1955249999999,
+      "scored_km2": 1300.01355,
+      "omitted_km2": 5.1819749999999996,
+      "retained_fraction": 0.9960297327865877
+    },
+    "bare_sparse": {
+      "eligible_km2": 87.4486125,
+      "scored_km2": 86.283225,
+      "omitted_km2": 1.1653875,
+      "retained_fraction": 0.9866734592272691
+    },
+    "water": {
+      "eligible_km2": 34.7500125,
+      "scored_km2": 34.7378625,
+      "omitted_km2": 0.01215,
+      "retained_fraction": 0.9996503598380001
+    },
+    "other": {
+      "eligible_km2": 0.0,
+      "scored_km2": 0.0,
+      "omitted_km2": 0.0,
+      "retained_fraction": null
+    },
+    "mixed": {
+      "eligible_km2": 296.96625,
+      "scored_km2": 289.77446249999997,
+      "omitted_km2": 7.191787499999999,
+      "retained_fraction": 0.9757824752812818
+    },
+    "unmapped": {
+      "eligible_km2": 0.0,
+      "scored_km2": 0.0,
+      "omitted_km2": 0.0,
+      "retained_fraction": null
+    },
+    "all": {
+      "eligible_km2": 1877.0292,
+      "scored_km2": 1843.2765,
+      "omitted_km2": 33.7527,
+      "retained_fraction": 0.9820180208171508
+    }
+  }
+}
