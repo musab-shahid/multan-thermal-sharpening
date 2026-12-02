@@ -2,6 +2,8 @@
 
 **217,251 Landsat reference cells in 69 of 73 occupied blocks qualify for the second autumn evaluation.** This footprint fixes the locations for the 270 m to 90 m comparison before fitting any method. The 90 m grid aggregates the delivered Landsat surface temperatures near the native thermal resolution. [Scoring masks](support_masks.npz) · [Validation design](../../design/validation.md)
 
+All three methods have since been scored on this footprint. [October errors, block map and matched autumn water comparison](scores/README.md)
+
 ![October scoring area. Missing input cells follow the western river corridor and several narrow strips. The central square has insufficient training data beyond the buffer.](coverage.png)
 
 ## Coverage across Multan
