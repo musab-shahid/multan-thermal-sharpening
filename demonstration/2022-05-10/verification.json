@@ -1,0 +1,18 @@
+{
+  "parents": 242051,
+  "maximum_discrepancy_K": 1.2433087363206141e-05,
+  "within_parent_sd_K": 1.9341876813141097,
+  "observed_90m_variance_K2": 14.983815857598273,
+  "estimated_10m_variance_K2": 18.724897808267148,
+  "native_optical_matches_by_band": {
+    "B2": 650,
+    "B3": 650,
+    "B4": 650,
+    "B8": 650,
+    "B11": 608,
+    "SCL": 608
+  },
+  "sample_refit_max_abs_K": 1.5258577434451581e-05,
+  "sample_parents": 441,
+  "sample_max_abs_K": 2.6373215860076016e-06
+}

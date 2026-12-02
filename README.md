@@ -1,6 +1,6 @@
 # Thermal sharpening of Landsat surface temperature in Multan
 
-The experiment evaluates sharpening from 270 m to a 90 m grid against Landsat surface temperature aggregated near its native thermal resolution. The eventual 10 m map will be a model estimate. Its agreement with the observed temperature can be checked after aggregation to the observation grid.
+The experiment evaluates sharpening from 270 m to a 90 m grid against Landsat surface temperature aggregated near its native thermal resolution. The first 10 m demonstration uses Landsat 9 and Sentinel-2A observations from 10 May 2022. Its 19.6 million estimated temperatures cover 1,960.61 km² of Multan and its surroundings. Averaged back to the 90 m grid, every complete footprint agrees with the Landsat observation to within 0.000013 K. The model introduces 1.93 K of within-footprint standard deviation. Accuracy at 10 m remains unknown. [Demonstration map, paired sample and checks](demonstration/2022-05-10/README.md)
 
 ## Reviewed scene set
 
@@ -138,4 +138,4 @@ The default run uses the saved metadata and rebuilds the boundary and both CSVs 
 python scripts/scene_inventory.py --refresh
 ```
 
-AI assistance was used to prepare the study design, write and run the inventory and review scripts, inspect scene previews, document selection decisions, implement the temperature, predictor and land-cover pipelines, write and test the sharpening and validation code, and run, verify and document the pilot and evaluation results. The saved images, code, tests and notes allow the author to audit this work.
+AI assistance was used to prepare the study design, write and run the inventory and review scripts, inspect scene previews, document selection decisions, implement the temperature, predictor and land-cover pipelines, write and test the sharpening and validation code, and run, verify and document the pilot and evaluation results. AI assistance also contributed to generating the 10 m demonstration and checking the exported map against the Landsat observations. The saved images, code, tests and notes allow the author to audit this work.

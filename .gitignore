@@ -1,4 +1,5 @@
 /pilot/rasters/
 /evaluation/*/rasters/
+/demonstration/*/rasters/
 __pycache__/
 .pytest_cache/

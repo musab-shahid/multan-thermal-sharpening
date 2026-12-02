@@ -1,0 +1,88 @@
+{
+  "date": "2022-05-10",
+  "landsat_asset": "LANDSAT/LC09/C02/T1_L2/LC09_150039_20220510",
+  "sentinel_asset": "COPERNICUS/S2_SR_HARMONIZED/20220510T054641_20220510T054920_T42RYU",
+  "crs": "EPSG:32643",
+  "upper_left_edge_m": [
+    135375,
+    3366885
+  ],
+  "shape_10m": [
+    5103,
+    5022
+  ],
+  "units": "K",
+  "nodata": -9999.0,
+  "training_parents_270m": 26371,
+  "trees": 64,
+  "seed": 42,
+  "leaf_votes": {
+    "10": 13,
+    "3": 56
+  },
+  "selected_leaf": 3,
+  "eligible_parents_90m": 242051,
+  "exported_parents_90m": 242051,
+  "omitted_incomplete_parents": 0,
+  "estimated_10m_cells": 19606131,
+  "mapped_area_km2": 1960.6131,
+  "raw_parent_agreement": {
+    "bias_K": -0.07358432740565903,
+    "rmse_K": 1.6025765254330697,
+    "max_abs_K": 9.616656683294025
+  },
+  "exported_diagnostics": {
+    "mean_bias_K": -9.915111506269487e-10,
+    "mean_abs_K": 7.896584660935625e-07,
+    "rmse_K": 1.0083469310368845e-06,
+    "max_abs_K": 1.2433087363206141e-05,
+    "observed_parent_p02_p98_K": [
+      310.02899169921875,
+      325.6448059082031
+    ],
+    "estimated_10m_p02_p98_K": [
+      309.3733825683594,
+      326.0185546875
+    ],
+    "within_parent_sd_K": 1.9341876813141108,
+    "within_parent_deviation_p02_p98_K": [
+      -4.459258807146989,
+      4.187897858796305
+    ]
+  },
+  "file_sha256": "69d2f6ae7b186ecf1e7d552943eb8f6add51dcfcdd777c9e55846849c459c758",
+  "sample_sha256": "f4e7f5840b3e80a1fcaff7983d82896cfb324104ad193a909c17fb1ed4d3f1f4",
+  "sample_top_left_parent": [
+    273,
+    269
+  ],
+  "input_sha256": {
+    "coarse_270m_K.tif": "21fa896fe09c57e930b249b5b4065735f11afe799201f3a909ce185dd40b20c6",
+    "predictors_270m.tif": "74a79650fc6d544eb84e0d4eda2255d758bd2b45a7c672d7e4e38318567c4fe2",
+    "reference_90m_K.tif": "8591de84e7349e6ae37bdc0d08ca2a867d5d3b690b746f6101a821a79a644f64",
+    "predictors_90m.tif": "8ddb5bee9533a8c371a72becdebeaa3d8474ce2ebbeee5a6919acc68caad3e99"
+  },
+  "optical_strip_sha256": {
+    "row_000.npz": "16a39217a603c62f6662b370d6ca05d63505cd95e5ccc3f7cf8544f50a210196",
+    "row_027.npz": "7dd0a09ce666c42951f6bd0f466cad60c4d0a61e35944e34498e3efa4e0e0f25",
+    "row_054.npz": "a873384d6a4f15f7660ef05965e88c0fc8386fe6e36d8090585e069962f16918",
+    "row_081.npz": "bddddfb048a34088f37b151ea53878ff8feccd3b33faced2ae29cd892cba2d1c",
+    "row_108.npz": "9046b310ee7062b0b2d34be478795281c63ccdf60eb7de7935338c45613350ac",
+    "row_135.npz": "9c2c315dee4e79aa7a61ee867478c481e46e4e5cbd8101e0de354bf37f053621",
+    "row_162.npz": "cd421245968bbd172626f2ac94ee8daf2b1b9c456662e7c0165c54d7319924c9",
+    "row_189.npz": "5b02a6f1fdd0dab2a92026b25eda80f035c16ec57c2df6b64c3282c7df0c63bf",
+    "row_216.npz": "c74be38349b7c99b2ab1fb360bcfa51331cab1aeb7a726f7e9e713247d7d1d70",
+    "row_243.npz": "02ae1cb4ce9951fedc01ff00d5936214ce7438bc0dcb8a0f0ee7dfe8260b2dd8",
+    "row_270.npz": "9d152e232758a1070f46e1d9d526f493df6af717981ece0119c14079d78fe41f",
+    "row_297.npz": "fa87f170d048331eb957687aeff0f05c5e6d1cfa45bab2f703b61f23cf607574",
+    "row_324.npz": "74717a190ba1cc0db220bed5d8b4a27e3dcb2975af12a19a0ab1695168f86f9a",
+    "row_351.npz": "33a59e1cef360a82f02202ebc25078ee666b7ab71f417c7d543f0feee273d0b5",
+    "row_378.npz": "1134b07f7ec07921dcc0c88e154934821e983e02714f7a78b57c2d4a8d935257",
+    "row_405.npz": "93780ac4fdc16579ac07a8442957bf348fc6ae94636d3011a4113360f4eb5956",
+    "row_432.npz": "6f0b6aca22c4664ad7693eb7265168ecb0bb10466a56077c1191195f6e6df0cf",
+    "row_459.npz": "4c9ab2d72be2dd73bae4494ed6624c24c1dbef802f0349ff6bc4907af38d43f7",
+    "row_486.npz": "6e0fc7b8ed8f7d6cdf90d1d2795cdfb3b8618afdc57e63716baf28eaccee2092",
+    "row_513.npz": "e847ff8936f7c56c9c948f3924fcfbc187070f60c847b44ee4a9d507f3e9e5cb",
+    "row_540.npz": "2c762e071271f5fc61fcb95638c99786c726a4ec0e4129c3b1587cace404d6c6"
+  }
+}
