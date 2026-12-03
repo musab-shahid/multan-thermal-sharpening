@@ -1,5 +1,9 @@
 # Thermal sharpening of Landsat surface temperature in Multan
 
+[Read the CDE project report (PDF)](report/Multan_thermal_sharpening.pdf) · [Report with linked evidence](report/README.md)
+
+To rebuild the PDF from the report text and saved figures, install ReportLab and run `python -m scripts.build_project_report` from the repository root.
+
 The experiment evaluates sharpening from 270 m to a 90 m grid against Landsat surface temperature aggregated near its native thermal resolution. The first 10 m demonstration uses Landsat 9 and Sentinel-2A observations from 10 May 2022. Its 19.6 million estimated temperatures cover 1,960.61 km² of Multan and its surroundings. Averaged back to the 90 m grid, every complete footprint agrees with the Landsat observation to within 0.000013 K. The model introduces 1.93 K of within-footprint standard deviation. Accuracy at 10 m remains unknown. [Demonstration map, paired sample and checks](demonstration/2022-05-10/README.md)
 
 ## Reviewed scene set
