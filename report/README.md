@@ -1,6 +1,6 @@
 # Sharpening Landsat surface temperature in Multan
 
-Musab Shahid  ·  CDE application project  ·  3 December 2026
+Musab Shahid  ·  Independent Earth observation project  ·  4 December 2026
 
 Landsat 8 and 9 measure thermal radiation at about 100 m. Their surface-temperature product is delivered on a 30 m grid. With no independent 10 m temperature observations for this study, I tested how much detail three methods recovered on a 90 m grid close to the sensor’s native resolution. At 10 m, the measurable claim is agreement after averaging back to Landsat. [USGS sensor specifications](https://www.usgs.gov/centers/eros/science/usgs-eros-archive-landsat-archives-landsat-8-9-operational-land-imager-and)
 
@@ -121,6 +121,26 @@ TsHARP uses the simplified vegetation-cover transformation tested by Agam et al.
 
 [Zhan et al. (2013). Disaggregation of remotely sensed land surface temperature: Literature survey, taxonomy, issues, and caveats. Remote Sensing of Environment, 131, 119–139.](https://doi.org/10.1016/j.rse.2012.12.014)
 
-### Reproducibility and assistance
+<!-- page -->
 
-The repository includes the scene manifest, Earth Engine scripts, Python models and raster tests. Run `python -m scripts.verify_demonstration_map` to check the paired sample offline. AI assistance supported the design, code, verification, figures and writing. [Project documentation](../README.md)
+## From the satellite bands to a temperature estimate
+
+My undergraduate research at Bahauddin Zakariya University used Landsat to study where Multan’s surface was warmest. Here I asked a question that follows from that work. If two neighbouring fields look different in an optical image, how much of their temperature difference can a sharpening model actually recover?
+
+### Inputs and implementation
+
+The study circle is centred at 30.1575° N, 71.4753° E. I kept the native Landsat grid alignment in UTM zone 43N (EPSG:32643). I converted ST_B10 to kelvin as 149.0 + 0.00341802 × digital number and excluded fill, cloud, cirrus, shadow, snow and saturation. For the seven optical predictors I used Sentinel-2 bands B2, B3, B4, B8 and B11. At each evaluation scale I computed the indices from the averaged reflectances. The WorldCover labels describe 2021; river edges, fields and built-up land may have changed by acquisition time. [Landsat product documentation](https://developers.google.com/earth-engine/datasets/catalog/LANDSAT_LC08_C02_T1_L2)
+
+For TsHARP, I fitted a straight line to coarse temperature using the transformed NDVI. For each coarse footprint I computed its observed temperature minus the mean of its raw fine predictions and added that difference to every fine cell. This recovers the coarse mean while preserving the model’s temperature differences inside the footprint. The forest used the same correction. At a held-out block the coarse temperature is an available input to sharpening. Its finer reference temperatures enter only when scoring predictions. [Algorithms](../multan_thermal/baselines.py) · [Buffered folds](../multan_thermal/spatial.py)
+
+### Interpreting the demonstration
+
+Three distances matter for the May map. The forest learned at 270 m, received optical predictors on a 10 m grid and used measured means on a 90 m grid for the correction. The output grid is nine times finer than the observation grid and 27 times finer than the training grid along each axis. The 810 m to 90 m experiment tests a ninefold jump where reference data exist. The accuracy of the final 270 m fit applied at 10 m remains open.
+
+For similar clear-sky dates and 270 m inputs, the eight-date evidence favours bicubic interpolation overall. For an 810 m input, the forest recovered more of the 90 m pattern, with larger-than-observed variation inside coarse cells. An independent high-resolution thermal acquisition would allow the field boundaries and extremes in the 10 m estimate to be tested directly.
+
+### Reproduce the evidence
+
+The repository includes the scene manifest, model implementations, block scores and matching 10 m and 90 m sample rasters. The offline commands reconstruct both confidence intervals, the scale comparison and the May sample’s agreement with Landsat. AI assistance supported the design, code, verification, figures and writing. [Code, data and reproduction instructions](https://github.com/musab-shahid/multan-thermal-sharpening)
+
+Original report text and figures © 2026 Musab Shahid. [Creative Commons Attribution 4.0 International](https://creativecommons.org/licenses/by/4.0/)

@@ -1,7 +1,10 @@
 cff-version: 1.2.0
 message: "Please cite this software if you use the code or results."
 type: software
-title: "Thermal sharpening of Landsat surface temperature in Multan"
+license: MIT
+repository-code: "https://github.com/musab-shahid/multan-thermal-sharpening"
+url: "https://musab-shahid.github.io/projects/multan-thermal-sharpening.html"
+title: "Sharpening Landsat surface temperature in Multan"
 authors:
   - given-names: Musab
     family-names: Shahid
