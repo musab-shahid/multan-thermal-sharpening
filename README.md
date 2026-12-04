@@ -2,9 +2,27 @@
 
 [Read the CDE project report (PDF)](report/Multan_thermal_sharpening.pdf) · [Report with linked evidence](report/README.md)
 
-To rebuild the PDF from the report text and saved figures, install ReportLab and run `python -m scripts.build_project_report` from the repository root.
-
 The experiment evaluates sharpening from 270 m to a 90 m grid against Landsat surface temperature aggregated near its native thermal resolution. The first 10 m demonstration uses Landsat 9 and Sentinel-2A observations from 10 May 2022. Its 19.6 million estimated temperatures cover 1,960.61 km² of Multan and its surroundings. Averaged back to the 90 m grid, every complete footprint agrees with the Landsat observation to within 0.000013 K. The model introduces 1.93 K of within-footprint standard deviation. Accuracy at 10 m remains unknown. [Demonstration map, paired sample and checks](demonstration/2022-05-10/README.md)
+
+## Reproduce the results offline
+
+From the repository root, create the Python 3.12 environment with Conda. Setup downloads the software once. The checks below use the scores, figures and sample rasters included in the repository. [Environment file](environment.yml)
+
+```sh
+conda env create -f environment.yml
+conda activate multan-thermal
+python -m pytest -q
+python -m scripts.verify_paired_bootstrap
+python -m scripts.verify_eight_date_transfer --tables-only
+python -m scripts.verify_demonstration_map
+python -m scripts.build_project_report
+```
+
+The first verifier reconstructs both paired estimates and their 95% intervals from the eight dates of block scores. The second recomputes the nine scale-comparison RMSEs, weighting blocks equally within each date and then weighting dates equally. The third averages the committed 10 m sample back to the observed 90 m grid. The final command rebuilds the PDF. The GitHub Actions workflow is configured to run these checks on pushes and pull requests. [Test workflow](.github/workflows/tests.yml)
+
+The random forest and the 50,000-replicate bootstrap use seed 42. To repeat the full raster analysis, the acquisition scripts require an authenticated Earth Engine project. The separate instructions describe the inputs and commands. [Evaluation data preparation](evaluation/2022-02-03/README.md) · [Scale comparison](evaluation/eight_date_transfer/README.md#reproduction) · [Full demonstration map](demonstration/2022-05-10/README.md) · [Software citation](CITATION.cff)
+
+In a fresh Windows environment, the five commands above passed and the PDF matched the committed copy byte-for-byte. Rebuilding the thermal grids, valid-child counts and optical predictor stacks from the cached satellite downloads also reproduced all 48 GeoTIFF hashes recorded in the eight date-specific audits.
 
 ## Reviewed scene set
 

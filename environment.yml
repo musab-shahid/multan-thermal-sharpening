@@ -1,0 +1,21 @@
+name: multan-thermal
+channels:
+  - conda-forge
+  - nodefaults
+dependencies:
+  - python=3.12
+  - pip
+  - pip:
+      - earthengine-api==1.7.53
+      - imagecodecs==2024.9.22
+      - matplotlib==3.9.2
+      - numpy==1.26.4
+      - pillow==12.0.0
+      - pyproj==3.7.1
+      - pytest==7.4.4
+      - reportlab==4.4.9
+      - scikit-learn==1.5.1
+      - scipy==1.13.1
+      - shapely==2.1.0
+      - threadpoolctl==3.5.0
+      - tifffile==2023.4.12

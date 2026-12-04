@@ -1,0 +1,30 @@
+name: Offline reproducibility checks
+
+on: [push, pull_request, workflow_dispatch]
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        shell: bash -el {0}
+    steps:
+      - uses: actions/checkout@v6
+      - uses: conda-incubator/setup-miniconda@v4
+        with:
+          miniforge-version: latest
+          environment-file: environment.yml
+          activate-environment: multan-thermal
+      - name: Check the models, rasters and validation code
+        run: python -m pytest -q
+      - name: Reconstruct the eight-date comparison
+        run: python -m scripts.verify_paired_bootstrap
+      - name: Reconstruct the scale comparison from matched blocks
+        run: python -m scripts.verify_eight_date_transfer --tables-only
+      - name: Check the 10 m sample against its 90 m observations
+        run: python -m scripts.verify_demonstration_map
+      - name: Rebuild the project report
+        run: python -m scripts.build_project_report

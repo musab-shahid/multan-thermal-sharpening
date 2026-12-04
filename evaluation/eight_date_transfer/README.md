@@ -49,6 +49,8 @@ The proposed 90→10 m map has the same ninefold ratio at a finer absolute scale
 
 ## Reproduction
 
+To reconstruct the nine table entries from the committed block scores, run `python -m scripts.verify_eight_date_transfer --tables-only` from the repository root. This also checks each date's mean and matched footprint size.
+
 From the repository root, run with the eight audited evaluation raster sets, original held-out prediction archives, the cached optical inputs and the shared WorldCover overlay. The first command saves the transfer predictions alongside each date's ignored rasters and regenerates the small tables. The separate verifier reconstructs the support from projected edges, checks 810 m means directly against their 81 reference cells and recomputes each block RMSE and class metric from the prediction rasters. [Independent verification](../../scripts/verify_eight_date_transfer.py) · [Synthetic forest and predictor tests](../../tests/test_evaluation_transfer.py)
 
 ```sh

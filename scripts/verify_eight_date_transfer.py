@@ -1,5 +1,6 @@
-"""Verify the matched footprint, paired scores, and parent means from the saved rasters."""
+"""Reconstruct the transfer comparison from block scores or verify the full rasters."""
 
+import argparse
 import json
 
 import numpy as np
@@ -36,12 +37,48 @@ def recover_parents(directory, rows, geometry):
     return output, complete
 
 
+def check_block_table(results, rows):
+    """Weight blocks equally within each date, then give each date equal weight."""
+    dates = results["daily"]
+    arms = ("270_to_90", "810_to_90", "810_to_270")
+    assert {row["date"] for row in rows} == set(dates)
+    totals = {arm: [] for arm in arms}
+    for date, summary in dates.items():
+        blocks = [row for row in rows if row["date"] == date]
+        ids = {(int(row["row"]), int(row["col"])) for row in blocks}
+        assert len(ids) == len(blocks) == summary["matched_blocks"]
+        counts = [int(row["parents_810m"]) for row in blocks]
+        assert min(counts) > 0 and sum(counts) == summary["scored_810m_parents"]
+        assert 81 * sum(counts) == summary["matched_90m_cells"]
+        for arm in arms:
+            values = np.array([[float(row[f"{arm}_{method}_rmse_K"]) for method in METHODS]
+                               for row in blocks])
+            assert np.isfinite(values).all() and (values >= 0).all()
+            daily = values.mean(axis=0)
+            expected = [summary["mean_block_rmse_K"][arm][method] for method in METHODS]
+            np.testing.assert_allclose(daily, expected, rtol=0, atol=1e-12)
+            totals[arm].append(daily)
+    for arm in arms:
+        expected = [results["mean_block_and_date_rmse_K"][arm][method] for method in METHODS]
+        np.testing.assert_allclose(np.mean(totals[arm], axis=0), expected, rtol=0, atol=1e-12)
+    print(f"Verified all nine transfer scores from {len(rows)} block-date records across {len(dates)} dates.")
+
+
 def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--tables-only", action="store_true",
+                        help="Use the committed block scores without reading full-size rasters.")
+    args = parser.parse_args()
     evaluation = ROOT / "evaluation"
     folder = evaluation / "eight_date_transfer"
     results = json.loads((folder / "results.json").read_text())
+    blocks = read_rows(folder / "block_rmse.csv")
+    check_block_table(results, blocks)
+    if args.tables_only:
+        return
     geometry = json.loads((ROOT / "design/spatial_geometry.json").read_text())
-    tables = {n: read_rows(folder / f"{n}.csv") for n in ("support", "block_rmse", "class_scores")}
+    tables = {"block_rmse": blocks, "support": read_rows(folder / "support.csv"),
+              "class_scores": read_rows(folder / "class_scores.csv")}
     fractions = tifffile.imread(ROOT / "pilot/rasters/worldcover_90m.tif")
     labels = np.full(fractions.shape[1:], GROUPS.index("mixed"))
     for i, proportion in enumerate(fractions[:-1]):
@@ -103,10 +140,6 @@ def main():
                         if use.any():
                             check_values(row, errors(field[use], truth[target][use]))
         print(f"{date}: verified support, block RMSEs, class metrics and parent means")
-    for arm, means in results["mean_block_and_date_rmse_K"].items():
-        for m, estimate in means.items():
-            daily = [date["mean_block_rmse_K"][arm][m] for date in results["daily"].values()]
-            np.testing.assert_allclose(np.mean(daily), estimate, rtol=0, atol=1e-12)
 
 
 if __name__ == "__main__":

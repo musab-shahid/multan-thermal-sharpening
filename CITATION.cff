@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+message: "Please cite this software if you use the code or results."
+type: software
+title: "Thermal sharpening of Landsat surface temperature in Multan"
+authors:
+  - given-names: Musab
+    family-names: Shahid
+abstract: >-
+  Code and evaluation data for sharpening Landsat surface temperature with
+  Sentinel-2 predictors in Multan, Pakistan. The study compares bicubic
+  interpolation, TsHARP and random forest across eight dates in 2022 using a
+  90 m Landsat reference. A 10 m demonstration includes an offline check
+  against the observed 90 m means.
+keywords:
+  - land surface temperature
+  - thermal sharpening
+  - Landsat
+  - Sentinel-2
+  - spatial validation
+  - Multan
