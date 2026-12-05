@@ -4,6 +4,8 @@
 
 Musab Shahid · Independent Earth observation project · Multan, Pakistan
 
+**Cite this release.** Shahid, M. (2026). *Sharpening Landsat surface temperature in Multan* (v1.0.0). Zenodo. [doi:10.5281/zenodo.24854233](https://doi.org/10.5281/zenodo.24854233)
+
 [Read the full report (PDF)](report/Multan_thermal_sharpening.pdf) · [Portfolio case study](https://musab-shahid.github.io/projects/multan-thermal-sharpening.html) · [Read with linked evidence](report/README.md) · [Explore the May map and GeoTIFF samples](demonstration/2022-05-10/README.md)
 
 ## The result depended on the input scale

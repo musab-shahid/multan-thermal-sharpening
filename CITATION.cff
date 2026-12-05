@@ -3,6 +3,7 @@ message: "Please cite this software if you use the code or results."
 type: software
 version: "1.0.0"
 date-released: 2026-12-05
+doi: "10.5281/zenodo.24854233"
 license: MIT
 repository-code: "https://github.com/musab-shahid/multan-thermal-sharpening"
 url: "https://musab-shahid.github.io/projects/multan-thermal-sharpening.html"
